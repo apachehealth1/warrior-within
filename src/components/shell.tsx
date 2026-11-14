@@ -1,6 +1,7 @@
 import { Link, useCanGoBack, useNavigate, useRouter, useRouterState, type LinkProps } from "@tanstack/react-router";
 import { ChevronLeft, Home, MessageCircle, Star, User, Users } from "lucide-react";
 import type { ReactNode } from "react";
+import { RideBanner } from "@/components/ride-screens";
 
 const TABS = [
   { to: "/", label: "Home", icon: Home, match: (p: string) => p === "/" },
@@ -14,6 +15,7 @@ export function Screen({ children, nav = true }: { children: ReactNode; nav?: bo
     <div className="stage">
       <div className="phone">
         <TopBar />
+        <RideBanner />
         <div className={nav ? "scroll with-nav" : "scroll"}>{children}</div>
         {nav ? <BottomNav /> : null}
       </div>
@@ -26,7 +28,7 @@ function TopBar() {
   const navigate = useNavigate();
   const canGoBack = useCanGoBack();
   const path = useRouterState({ select: (s) => s.location.pathname });
-  const onProvider = /^\/tools\/(provider|provider-dash|provider-account|provider-practice|outreach|case|soap|peer-dash|ride-review|admission-review)$/.test(path);
+  const onProvider = /^\/tools\/(provider|provider-dash|provider-account|provider-practice|outreach|case|soap|peer-dash|ride-review|admission-review|transportation)$/.test(path);
 
   return (
     <div className="topbar">

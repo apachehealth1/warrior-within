@@ -260,3 +260,41 @@ button:disabled {
     transition: none;
   }
 }
+
+/* NEMT demo: patient's in-app ride notification (added; no existing styles changed) */
+.ride-banner {
+  position: absolute;
+  top: 3.55rem;
+  right: 0.85rem;
+  left: 0.85rem;
+  z-index: 4;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.25rem;
+  border-radius: 1.15rem;
+  background: var(--color-teal-deep);
+  color: var(--color-panel-ink);
+  box-shadow: 0 12px 28px rgba(22, 48, 68, 0.28);
+  animation: ride-banner-in 220ms ease-out;
+}
+.ride-banner-body {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 0.75rem 0 0.75rem 0.95rem;
+  text-align: left;
+  font: inherit;
+}
+.ride-banner-close {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 0.5rem 0.8rem;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+@keyframes ride-banner-in {
+  from { opacity: 0; transform: translateY(-0.5rem); }
+  to { opacity: 1; transform: none; }
+}

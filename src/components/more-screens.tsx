@@ -1,14 +1,15 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Area, AreaChart, ResponsiveContainer } from "recharts";
 import { Play } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Mark } from "@/components/brand";
 import { openPhoneLink } from "@/lib/call";
 import { Screen } from "@/components/shell";
 import { useApp, type Admission, type RideRequest } from "@/lib/store";
 import { ratingLabel, REVIEWS, stars } from "@/lib/reviews";
+import { acceptRide, DEMO_COMPANIES, declineRide, rideWindow, selectRide, startRides, submitRide, useRides } from "@/lib/rides";
 
-function Head({ title, sub }: { title: string; sub?: string }) {
+export function Head({ title, sub }: { title: string; sub?: string }) {
   return (
     <header className="text-center text-ink">
       <div className="flex items-center justify-center gap-2">
@@ -101,6 +102,7 @@ export function NemtScreen() {
           ))}
         </div>
         <Link to="/tools/$page" params={{ page: "ride" }} className="btn mt-4 w-full">Request Ride from NEMT Network</Link>
+        <Link to="/tools/$page" params={{ page: "ride-status" }} className="btn ghost mt-2 w-full">Check My Ride Status</Link>
       </div>
     </Screen>
   );
@@ -125,6 +127,11 @@ export function RideForm() {
   const profile = useApp((s) => s.profile);
   const setRide = useApp((s) => s.setRide);
   const navigate = useNavigate();
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  useEffect(() => {
+    startRides();
+  }, []);
   const [form, setForm] = useState<RideRequest>({
     ...SAMPLE_RIDE,
     name: profile.fullName,
@@ -154,12 +161,22 @@ export function RideForm() {
         </button>
         <form
           className="card mt-3 flex flex-col gap-2 p-3 text-sm text-ink"
-          onSubmit={(event) => {
+          onSubmit={async (event) => {
             event.preventDefault();
+            if (sending) return;
+            setSending(true);
+            setError(null);
             setRide({ ...form, status: "pending" });
-            void navigate({ to: "/tools/$page", params: { page: "ride-review" } });
+            const result = await submitRide({ ...form, status: "pending" });
+            setSending(false);
+            if (result.error) {
+              setError(result.error);
+              return;
+            }
+            void navigate({ to: "/tools/$page", params: { page: "ride-status" } });
           }}
         >
+          <p className="rounded-xl bg-line px-3 py-2 text-xs font-semibold">Demo: fictional data only. Please don't enter real personal or health information.</p>
           <Field label="Full Name" value={form.name} onChange={(value) => set("name", value)} />
           <Field label="AHCCCS Insurance ID" value={form.ahcccsId} onChange={(value) => set("ahcccsId", value)} />
           <Field label="Pick Up Location" value={form.pickup} onChange={(value) => set("pickup", value)} />
@@ -183,7 +200,8 @@ export function RideForm() {
             Any Special Instructions?
             <textarea className="field mt-1 min-h-16 font-normal" value={form.instructions} onChange={(event) => set("instructions", event.target.value)} />
           </label>
-          <button className="btn mt-2" type="submit">SUBMIT RIDE REQUEST</button>
+          <button className="btn mt-2" type="submit" disabled={sending}>{sending ? "SENDING…" : "SUBMIT RIDE REQUEST"}</button>
+          {error ? <p className="text-center font-semibold text-[#c44747]">{error}</p> : null}
         </form>
       </div>
     </Screen>
@@ -216,8 +234,44 @@ function Choice({ label, value, onChange }: { label: string; value: string; onCh
 }
 
 export function RideReview() {
-  const ride = useApp((s) => s.ride);
+  const localRide = useApp((s) => s.ride);
   const setRide = useApp((s) => s.setRide);
+  const rides = useRides((s) => s.rides);
+  const selectedId = useRides((s) => s.selectedId);
+  const navigate = useNavigate();
+  const [companyIndex, setCompanyIndex] = useState(0);
+  const [driver, setDriver] = useState<string>(DEMO_COMPANIES[0].driver);
+  const [vehicle, setVehicle] = useState<string>(DEMO_COMPANIES[0].vehicle);
+  const [reason, setReason] = useState("No wheelchair-accessible van is available at that time.");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  useEffect(() => {
+    startRides();
+  }, []);
+
+  // A shared demo request (from a member on any device) if there is one; otherwise the original sample ride.
+  const shared = rides.find((item) => item.id === selectedId) ?? rides.find((item) => item.status === "pending") ?? rides[0];
+  const ride = shared ?? localRide;
+  const company = DEMO_COMPANIES[companyIndex];
+
+  const decide = async (action: () => Promise<string | null>) => {
+    setBusy(true);
+    setError(null);
+    const problem = await action();
+    setBusy(false);
+    if (problem) setError(problem);
+  };
+  const accept = () => {
+    if (!shared) return setRide({ ...localRide, status: "accepted" });
+    selectRide(shared.id);
+    void decide(() => acceptRide(shared.id, company, driver.trim() || company.driver, vehicle.trim() || company.vehicle, rideWindow(shared.time)));
+  };
+  const decline = () => {
+    if (!shared) return setRide({ ...localRide, status: "declined" });
+    selectRide(shared.id);
+    void decide(() => declineRide(shared.id, company, reason.trim()));
+  };
+
   return (
     <Screen nav>
       <div className="px-4 pt-6">
@@ -242,16 +296,54 @@ export function RideReview() {
           <p>Est. Duration: 20 minutes</p>
           <p>Fare Amount: $35.00 (AHCCCS Reimbursable)</p>
         </article>
-        <div className="mt-3 grid grid-cols-2 gap-2">
-          <button className="btn slim" type="button" onClick={() => setRide({ ...ride, status: "accepted" })}>ACCEPT REQUEST</button>
-          <button className="btn alert slim" type="button" onClick={() => setRide({ ...ride, status: "declined" })}>DECLINE REQUEST</button>
-        </div>
+        {shared && shared.status === "pending" ? (
+          <article className="card mt-3 flex flex-col gap-2 px-3 py-3 text-sm text-ink">
+            <p className="font-bold">ASSIGN A DRIVER (DEMO)</p>
+            <label className="font-bold">
+              Transportation Company
+              <select
+                className="field mt-1 font-normal"
+                value={companyIndex}
+                onChange={(event) => {
+                  const index = Number(event.target.value);
+                  setCompanyIndex(index);
+                  setDriver(DEMO_COMPANIES[index].driver);
+                  setVehicle(DEMO_COMPANIES[index].vehicle);
+                }}
+              >
+                {DEMO_COMPANIES.map((item, index) => (
+                  <option key={item.name} value={index}>{item.name}</option>
+                ))}
+              </select>
+            </label>
+            <Field label="Driver" value={driver} onChange={setDriver} />
+            <Field label="Vehicle" value={vehicle} onChange={setVehicle} />
+            <Field label="Reason if declined" value={reason} onChange={setReason} />
+          </article>
+        ) : null}
+        {shared && shared.status !== "pending" ? null : (
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            <button className="btn slim" type="button" disabled={busy} onClick={accept}>ACCEPT REQUEST</button>
+            <button className="btn alert slim" type="button" disabled={busy} onClick={decline}>DECLINE REQUEST</button>
+          </div>
+        )}
+        {error ? <p className="mt-3 text-center text-sm font-semibold text-[#c44747]">{error}</p> : null}
         {ride.status === "declined" ? <p className="mt-3 text-center text-sm font-semibold text-ink">Ride declined. The member will be asked to request another time.</p> : null}
+        {shared && shared.status === "declined" ? (
+          <button className="btn slim mt-3 w-full" type="button" onClick={() => void navigate({ to: "/tools/$page", params: { page: "transportation" } })}>OK</button>
+        ) : null}
         {ride.status === "accepted" ? (
           <div className="card mt-4 px-4 py-5 text-center text-ink">
             <p className="font-display text-2xl font-semibold text-teal">Ride Accepted!</p>
             <p className="mt-2 text-sm">Warrior Within will pick you up at your location at the time you listed. Please be ready to go.</p>
-            <button className="btn slim mt-3" type="button" onClick={() => setRide({ ...ride, status: "pending" })}>OK</button>
+            {shared?.driver ? <p className="mt-2 text-sm font-semibold">Assigned: {shared.driver}, {shared.company}. The member has been notified in the app.</p> : null}
+            <button
+              className="btn slim mt-3"
+              type="button"
+              onClick={() => (shared ? void navigate({ to: "/tools/$page", params: { page: "transportation" } }) : setRide({ ...localRide, status: "pending" }))}
+            >
+              OK
+            </button>
           </div>
         ) : null}
       </div>
@@ -814,6 +906,7 @@ const PROVIDER_LINKS = [
   { page: "case", title: "Case Management", detail: "Appointments, therapy, peer support, and risk." },
   { page: "soap", title: "SOAP Note & Billing", detail: "The note and the billing line for a visit." },
   { page: "peer-dash", title: "Peer Support", detail: "Assigned people, messages, and shift status." },
+  { page: "transportation", title: "Transportation", detail: "Ride alerts for your drivers." },
   { page: "ride-review", title: "Ride Requests", detail: "Accept or decline a ride request." },
   { page: "admission-review", title: "Admission Requests", detail: "Review a housing application." },
 ];
@@ -969,6 +1062,7 @@ export function ProviderDash() {
           <Link to="/tools/$page" params={{ page: "outreach" }} className="btn">Outreach</Link>
           <Link to="/tools/$page" params={{ page: "peer-dash" }} className="btn">Peer Support</Link>
         </div>
+        <Link to="/tools/$page" params={{ page: "transportation" }} className="btn mt-2 w-full">Transportation</Link>
         <article className="card mt-3 px-3 py-3 text-sm text-ink">
           <p className="font-bold">Contact Users</p>
           <div className="mt-2 grid grid-cols-2 gap-2">

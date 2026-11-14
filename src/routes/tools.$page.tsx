@@ -32,11 +32,14 @@ import {
   VirtualScreen,
 } from "@/components/more-screens";
 import { Screen } from "@/components/shell";
+import { RideStatusScreen, TransportationScreen } from "@/components/ride-screens";
 
 const PAGES = {
   nemt: NemtScreen,
   ride: RideForm,
   "ride-review": RideReview,
+  "ride-status": RideStatusScreen,
+  transportation: TransportationScreen,
   tanf: TanfScreen,
   psh: PshScreen,
   shelters: ShelterScreen,
