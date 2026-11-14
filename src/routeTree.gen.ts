@@ -20,7 +20,7 @@ import { Route as RemindersRouteImport } from './routes/reminders'
 import { Route as SnapRouteImport } from './routes/snap'
 import { Route as TrendsRouteImport } from './routes/trends'
 import { Route as ValleyMetroRouteImport } from './routes/valley-metro'
-import { Route as MessagesIdRouteImport } from './routes/messages.$id'
+import { Route as MessagesIdRouteImport } from './routes/messages_.$id'
 import { Route as ProfileEditRouteImport } from './routes/profile.edit'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as ToolsPageRouteImport } from './routes/tools.$page'
@@ -81,9 +81,9 @@ const ValleyMetroRoute = ValleyMetroRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const MessagesIdRoute = MessagesIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => MessagesRoute,
+  id: '/messages_/$id',
+  path: '/messages/$id',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ProfileEditRoute = ProfileEditRouteImport.update({
   id: '/edit',
@@ -107,7 +107,7 @@ export interface FileRoutesByFullPath {
   '/consent': typeof ConsentRoute
   '/crisis-lines': typeof CrisisLinesRoute
   '/medical': typeof MedicalRoute
-  '/messages': typeof MessagesRouteWithChildren
+  '/messages': typeof MessagesRoute
   '/profile': typeof ProfileRouteWithChildren
   '/reminders': typeof RemindersRoute
   '/snap': typeof SnapRoute
@@ -124,7 +124,7 @@ export interface FileRoutesByTo {
   '/consent': typeof ConsentRoute
   '/crisis-lines': typeof CrisisLinesRoute
   '/medical': typeof MedicalRoute
-  '/messages': typeof MessagesRouteWithChildren
+  '/messages': typeof MessagesRoute
   '/profile': typeof ProfileRouteWithChildren
   '/reminders': typeof RemindersRoute
   '/snap': typeof SnapRoute
@@ -142,13 +142,13 @@ export interface FileRoutesById {
   '/consent': typeof ConsentRoute
   '/crisis-lines': typeof CrisisLinesRoute
   '/medical': typeof MedicalRoute
-  '/messages': typeof MessagesRouteWithChildren
+  '/messages': typeof MessagesRoute
   '/profile': typeof ProfileRouteWithChildren
   '/reminders': typeof RemindersRoute
   '/snap': typeof SnapRoute
   '/trends': typeof TrendsRoute
   '/valley-metro': typeof ValleyMetroRoute
-  '/messages/$id': typeof MessagesIdRoute
+  '/messages_/$id': typeof MessagesIdRoute
   '/profile/edit': typeof ProfileEditRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/tools/$page': typeof ToolsPageRoute
@@ -201,7 +201,7 @@ export interface FileRouteTypes {
     | '/snap'
     | '/trends'
     | '/valley-metro'
-    | '/messages/$id'
+    | '/messages_/$id'
     | '/profile/edit'
     | '/services/$slug'
     | '/tools/$page'
@@ -213,12 +213,13 @@ export interface RootRouteChildren {
   ConsentRoute: typeof ConsentRoute
   CrisisLinesRoute: typeof CrisisLinesRoute
   MedicalRoute: typeof MedicalRoute
-  MessagesRoute: typeof MessagesRouteWithChildren
+  MessagesRoute: typeof MessagesRoute
   ProfileRoute: typeof ProfileRouteWithChildren
   RemindersRoute: typeof RemindersRoute
   SnapRoute: typeof SnapRoute
   TrendsRoute: typeof TrendsRoute
   ValleyMetroRoute: typeof ValleyMetroRoute
+  MessagesIdRoute: typeof MessagesIdRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
   ToolsPageRoute: typeof ToolsPageRoute
 }
@@ -302,12 +303,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ValleyMetroRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/messages/$id': {
-      id: '/messages/$id'
-      path: '/$id'
+    '/messages_/$id': {
+      id: '/messages_/$id'
+      path: '/messages/$id'
       fullPath: '/messages/$id'
       preLoaderRoute: typeof MessagesIdRouteImport
-      parentRoute: typeof MessagesRoute
+      parentRoute: typeof rootRouteImport
     }
     '/profile/edit': {
       id: '/profile/edit'
@@ -333,18 +334,6 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface MessagesRouteChildren {
-  MessagesIdRoute: typeof MessagesIdRoute
-}
-
-const MessagesRouteChildren: MessagesRouteChildren = {
-  MessagesIdRoute: MessagesIdRoute,
-}
-
-const MessagesRouteWithChildren = MessagesRoute._addFileChildren(
-  MessagesRouteChildren,
-)
-
 interface ProfileRouteChildren {
   ProfileEditRoute: typeof ProfileEditRoute
 }
@@ -362,12 +351,13 @@ const rootRouteChildren: RootRouteChildren = {
   ConsentRoute: ConsentRoute,
   CrisisLinesRoute: CrisisLinesRoute,
   MedicalRoute: MedicalRoute,
-  MessagesRoute: MessagesRouteWithChildren,
+  MessagesRoute: MessagesRoute,
   ProfileRoute: ProfileRouteWithChildren,
   RemindersRoute: RemindersRoute,
   SnapRoute: SnapRoute,
   TrendsRoute: TrendsRoute,
   ValleyMetroRoute: ValleyMetroRoute,
+  MessagesIdRoute: MessagesIdRoute,
   ServicesSlugRoute: ServicesSlugRoute,
   ToolsPageRoute: ToolsPageRoute,
 }

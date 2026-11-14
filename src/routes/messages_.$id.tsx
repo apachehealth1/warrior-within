@@ -4,12 +4,15 @@ import { Back, Screen } from "@/components/shell";
 import { THREADS } from "@/lib/content";
 import { useApp } from "@/lib/store";
 
-export const Route = createFileRoute("/messages/$id")({ component: Thread });
+export const Route = createFileRoute("/messages_/$id")({ component: Thread });
+
+// One shared empty list, so the screen doesn't redraw in a loop before any replies exist.
+const NO_REPLIES: never[] = [];
 
 function Thread() {
   const { id } = Route.useParams();
   const thread = THREADS.find((item) => item.id === id);
-  const replies = useApp((s) => s.replies[id] ?? []);
+  const replies = useApp((s) => s.replies[id]) ?? NO_REPLIES;
   const sendReply = useApp((s) => s.sendReply);
   const markRead = useApp((s) => s.markRead);
   const [text, setText] = useState("");
