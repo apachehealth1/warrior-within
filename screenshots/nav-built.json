@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8081/services/journal",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Warrior Within",
+      "hasCanvas": false,
+      "bodyTextLen": 443,
+      "bodyTextHash": "1ccab105a20f6d8a8883820aaa650705e707471a84203e1e236ca1f842e4467d",
+      "bodyTextPrefix": "Warrior Within Go Daily Journal November 10, 2026 Take a moment ",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/nav-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Warrior Within",
+      "hasCanvas": false,
+      "bodyTextLen": 443,
+      "bodyTextHash": "1ccab105a20f6d8a8883820aaa650705e707471a84203e1e236ca1f842e4467d",
+      "bodyTextPrefix": "Warrior Within Go Daily Journal November 10, 2026 Take a moment ",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/nav-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/nav-built.json"
+}

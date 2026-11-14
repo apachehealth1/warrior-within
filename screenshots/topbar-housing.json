@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/services/housing",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Warrior Within",
+      "hasCanvas": false,
+      "bodyTextLen": 618,
+      "bodyTextHash": "61a416c4b85d82eaaf5dddcb29f76c5ccef52eb6ba79dc7cfb7b09861c2fa092",
+      "bodyTextPrefix": "Housing There are many housing options available to you. You don",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/topbar-housing.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Warrior Within",
+      "hasCanvas": false,
+      "bodyTextLen": 618,
+      "bodyTextHash": "61a416c4b85d82eaaf5dddcb29f76c5ccef52eb6ba79dc7cfb7b09861c2fa092",
+      "bodyTextPrefix": "Housing There are many housing options available to you. You don",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/topbar-housing-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/topbar-housing.json"
+}

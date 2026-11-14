@@ -1,0 +1,1 @@
+import{r as e}from"./designed-screens-BpF2bm1W.js";var t=e;export{t as component};

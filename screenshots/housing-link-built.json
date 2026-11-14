@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8081/tools/recovery-housing",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Warrior Within",
+      "hasCanvas": false,
+      "bodyTextLen": 826,
+      "bodyTextHash": "67beb732cc3aef1c58c5b567bc2ca47f19527a600434d47127605a60de5dab69",
+      "bodyTextPrefix": "Warrior Within Recovery Housing Behavioral Health Residential Fa",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/housing-link-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Warrior Within",
+      "hasCanvas": false,
+      "bodyTextLen": 826,
+      "bodyTextHash": "67beb732cc3aef1c58c5b567bc2ca47f19527a600434d47127605a60de5dab69",
+      "bodyTextPrefix": "Warrior Within Recovery Housing Behavioral Health Residential Fa",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/housing-link-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/housing-link-built.json"
+}

@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/tools/provider",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Warrior Within",
+      "hasCanvas": false,
+      "bodyTextLen": 475,
+      "bodyTextHash": "fed2c29e89f878781be1445c8f60cd6a26ee12ba5940075c3edc055ad08045d1",
+      "bodyTextPrefix": "Warrior Within Provider Dashboard Manage Cases & Support Users C",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/provider.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Warrior Within",
+      "hasCanvas": false,
+      "bodyTextLen": 475,
+      "bodyTextHash": "fed2c29e89f878781be1445c8f60cd6a26ee12ba5940075c3edc055ad08045d1",
+      "bodyTextPrefix": "Warrior Within Provider Dashboard Manage Cases & Support Users C",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/provider-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/provider.json"
+}

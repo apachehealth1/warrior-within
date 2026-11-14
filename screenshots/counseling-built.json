@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8081/tools/counseling",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Warrior Within",
+      "hasCanvas": false,
+      "bodyTextLen": 594,
+      "bodyTextHash": "5cf845d6398ce350bd9acfe436a1083b042bc55f620169d1d4f6a1e8a94558ab",
+      "bodyTextPrefix": "Warrior Within Individual & Group Counseling Meet one-to-one wit",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/counseling-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Warrior Within",
+      "hasCanvas": false,
+      "bodyTextLen": 594,
+      "bodyTextHash": "5cf845d6398ce350bd9acfe436a1083b042bc55f620169d1d4f6a1e8a94558ab",
+      "bodyTextPrefix": "Warrior Within Individual & Group Counseling Meet one-to-one wit",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/counseling-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/counseling-built.json"
+}

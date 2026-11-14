@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/services/mood",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Warrior Within",
+      "hasCanvas": false,
+      "bodyTextLen": 408,
+      "bodyTextHash": "1bd63289edbdfc764a6903e30056c6fda88d65690de5e0957a05f6ecfb0d0630",
+      "bodyTextPrefix": "Mood Check Take a quick moment to check in with yourself. Tracki",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/mood.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Warrior Within",
+      "hasCanvas": false,
+      "bodyTextLen": 408,
+      "bodyTextHash": "1bd63289edbdfc764a6903e30056c6fda88d65690de5e0957a05f6ecfb0d0630",
+      "bodyTextPrefix": "Mood Check Take a quick moment to check in with yourself. Tracki",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/mood-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/mood.json"
+}

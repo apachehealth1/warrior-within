@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8081/tools/provider",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Warrior Within",
+      "hasCanvas": false,
+      "bodyTextLen": 535,
+      "bodyTextHash": "2e9cb997b2fd9f2992f5210f2970c365049f24846a59617e58d01a8dfa950644",
+      "bodyTextPrefix": "Warrior Within Provider Console Elena Rivera, LCSW Warrior Withi",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/provider-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Warrior Within",
+      "hasCanvas": false,
+      "bodyTextLen": 535,
+      "bodyTextHash": "2e9cb997b2fd9f2992f5210f2970c365049f24846a59617e58d01a8dfa950644",
+      "bodyTextPrefix": "Warrior Within Provider Console Elena Rivera, LCSW Warrior Withi",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/provider-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/provider-built.json"
+}

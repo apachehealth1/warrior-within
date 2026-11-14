@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/services/coping",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Warrior Within",
+      "hasCanvas": false,
+      "bodyTextLen": 664,
+      "bodyTextHash": "90dbaab12ed3e51aade91e58873ee8972e5c532555b48aa6d89fb19e0c70d879",
+      "bodyTextPrefix": "Coping Tools Quick tools to help you through tough moments. Use ",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/coping.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Warrior Within",
+      "hasCanvas": false,
+      "bodyTextLen": 664,
+      "bodyTextHash": "90dbaab12ed3e51aade91e58873ee8972e5c532555b48aa6d89fb19e0c70d879",
+      "bodyTextPrefix": "Coping Tools Quick tools to help you through tough moments. Use ",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/coping-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/coping.json"
+}

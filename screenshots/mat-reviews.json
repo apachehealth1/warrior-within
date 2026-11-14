@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/tools/mat",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Warrior Within",
+      "hasCanvas": false,
+      "bodyTextLen": 771,
+      "bodyTextHash": "5d4b25fa0f527224d9dab8f1fb3e42a87749a2bebb709ed1d1bbf322e0d9c059",
+      "bodyTextPrefix": "Warrior Within Outpatient / MAT Medication-Assisted Treatment co",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/mat-reviews.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Warrior Within",
+      "hasCanvas": false,
+      "bodyTextLen": 771,
+      "bodyTextHash": "5d4b25fa0f527224d9dab8f1fb3e42a87749a2bebb709ed1d1bbf322e0d9c059",
+      "bodyTextPrefix": "Warrior Within Outpatient / MAT Medication-Assisted Treatment co",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/mat-reviews-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/mat-reviews.json"
+}

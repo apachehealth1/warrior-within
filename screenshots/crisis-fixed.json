@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/services/crisis",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Warrior Within",
+      "hasCanvas": false,
+      "bodyTextLen": 488,
+      "bodyTextHash": "260f77fb526069c2def5d5c602857b53734ea86d8f71fe3f3333b6862eba2f6f",
+      "bodyTextPrefix": "Help is Here You are not alone. Help is available 24/7. Reach ou",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/crisis-fixed.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Warrior Within",
+      "hasCanvas": false,
+      "bodyTextLen": 488,
+      "bodyTextHash": "260f77fb526069c2def5d5c602857b53734ea86d8f71fe3f3333b6862eba2f6f",
+      "bodyTextPrefix": "Help is Here You are not alone. Help is available 24/7. Reach ou",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/crisis-fixed-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/crisis-fixed.json"
+}

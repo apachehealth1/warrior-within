@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/tools/meetings",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Warrior Within",
+      "hasCanvas": false,
+      "bodyTextLen": 879,
+      "bodyTextHash": "c95565a8adaaeacbabb2993f93d6b4baed8998ecaf0ae742296fda48c3e9ff7d",
+      "bodyTextPrefix": "Warrior Within AA / NA Meetings These are sample meetings near M",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/meetings.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Warrior Within",
+      "hasCanvas": false,
+      "bodyTextLen": 879,
+      "bodyTextHash": "c95565a8adaaeacbabb2993f93d6b4baed8998ecaf0ae742296fda48c3e9ff7d",
+      "bodyTextPrefix": "Warrior Within AA / NA Meetings These are sample meetings near M",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/meetings-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/meetings.json"
+}

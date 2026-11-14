@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/medical",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Warrior Within",
+      "hasCanvas": false,
+      "bodyTextLen": 666,
+      "bodyTextHash": "0a72c101921f7104941cb8e3021d78a6f64de4a4f9e72d5be99b92fb35ac1bf6",
+      "bodyTextPrefix": "Profile Warrior Within My Medical Information For Emergency Use ",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/nav-medical.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Warrior Within",
+      "hasCanvas": false,
+      "bodyTextLen": 666,
+      "bodyTextHash": "0a72c101921f7104941cb8e3021d78a6f64de4a4f9e72d5be99b92fb35ac1bf6",
+      "bodyTextPrefix": "Profile Warrior Within My Medical Information For Emergency Use ",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/nav-medical-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/nav-medical.json"
+}

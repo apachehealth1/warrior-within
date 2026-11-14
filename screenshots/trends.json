@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/trends",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Warrior Within",
+      "hasCanvas": false,
+      "bodyTextLen": 438,
+      "bodyTextHash": "031163f79006b822476787384c0d2ab2269c43a9e1254aafedbdd0d3ef299ffc",
+      "bodyTextPrefix": "Mood Trends & Journal Insights A 7-day overview of your mood and",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/trends.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Warrior Within",
+      "hasCanvas": false,
+      "bodyTextLen": 438,
+      "bodyTextHash": "031163f79006b822476787384c0d2ab2269c43a9e1254aafedbdd0d3ef299ffc",
+      "bodyTextPrefix": "Mood Trends & Journal Insights A 7-day overview of your mood and",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/trends-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/trends.json"
+}

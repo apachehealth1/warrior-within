@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8081/tools/iop",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Warrior Within",
+      "hasCanvas": false,
+      "bodyTextLen": 706,
+      "bodyTextHash": "07a2a03ca080164415ad1b5f2a547191446ff67fc9fbdf10567ddde664e12cef",
+      "bodyTextPrefix": "Warrior Within Intensive Outpatient Clinics Intensive Outpatient",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/iop-reviews-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Warrior Within",
+      "hasCanvas": false,
+      "bodyTextLen": 706,
+      "bodyTextHash": "07a2a03ca080164415ad1b5f2a547191446ff67fc9fbdf10567ddde664e12cef",
+      "bodyTextPrefix": "Warrior Within Intensive Outpatient Clinics Intensive Outpatient",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/iop-reviews-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/iop-reviews-built.json"
+}

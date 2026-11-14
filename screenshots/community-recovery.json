@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/tools/community-recovery",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Warrior Within",
+      "hasCanvas": false,
+      "bodyTextLen": 1130,
+      "bodyTextHash": "c99b5210bd6690a8de713f6b4df45fc5931a20aaeaff9dac145a5b782c1ddfd5",
+      "bodyTextPrefix": "Warrior Within Community Recovery These programs sit in the comm",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/community-recovery.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Warrior Within",
+      "hasCanvas": false,
+      "bodyTextLen": 1130,
+      "bodyTextHash": "c99b5210bd6690a8de713f6b4df45fc5931a20aaeaff9dac145a5b782c1ddfd5",
+      "bodyTextPrefix": "Warrior Within Community Recovery These programs sit in the comm",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/community-recovery-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/community-recovery.json"
+}

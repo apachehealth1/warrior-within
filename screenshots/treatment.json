@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/services/treatment",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Warrior Within",
+      "hasCanvas": false,
+      "bodyTextLen": 683,
+      "bodyTextHash": "d0632f50e4d7d15eec7c60ae4ad4818617f4df2fb2e01d769900003ce8b6fedc",
+      "bodyTextPrefix": "Warrior Within Treatment Options There are many paths to recover",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/treatment.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Warrior Within",
+      "hasCanvas": false,
+      "bodyTextLen": 683,
+      "bodyTextHash": "d0632f50e4d7d15eec7c60ae4ad4818617f4df2fb2e01d769900003ce8b6fedc",
+      "bodyTextPrefix": "Warrior Within Treatment Options There are many paths to recover",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/treatment-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/treatment.json"
+}

@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/tools/provider-practice",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Warrior Within",
+      "hasCanvas": false,
+      "bodyTextLen": 392,
+      "bodyTextHash": "f2bed085bb7ee057d08966f49f618f22bfb86f81b0b24134da3e79cf178ba028",
+      "bodyTextPrefix": "Warrior Within Practice What members see about where you work. P",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/provider-practice.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Warrior Within",
+      "hasCanvas": false,
+      "bodyTextLen": 392,
+      "bodyTextHash": "f2bed085bb7ee057d08966f49f618f22bfb86f81b0b24134da3e79cf178ba028",
+      "bodyTextPrefix": "Warrior Within Practice What members see about where you work. P",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/provider-practice-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/provider-practice.json"
+}

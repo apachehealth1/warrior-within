@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/tools/jordan",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Warrior Within",
+      "hasCanvas": false,
+      "bodyTextLen": 729,
+      "bodyTextHash": "dc4b7f48e787b0210d63dd04c33f0d743eef2bc860b724e95d88c5bd0b6f8edc",
+      "bodyTextPrefix": "Warrior Within Jordan M. Eaglefeather, LMFT Family & Group Couns",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/jordan.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Warrior Within",
+      "hasCanvas": false,
+      "bodyTextLen": 729,
+      "bodyTextHash": "dc4b7f48e787b0210d63dd04c33f0d743eef2bc860b724e95d88c5bd0b6f8edc",
+      "bodyTextPrefix": "Warrior Within Jordan M. Eaglefeather, LMFT Family & Group Couns",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/jordan-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/jordan.json"
+}

@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Warrior Within",
+      "hasCanvas": false,
+      "bodyTextLen": 300,
+      "bodyTextHash": "f89a0d43e8a1a04c5fdec9bcb74cebc30f62059797f397e204d173a5d91f1238",
+      "bodyTextPrefix": "Warrior Within Welcome Back, Warrior “You’re still here. That me",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/topbar-home.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Warrior Within",
+      "hasCanvas": false,
+      "bodyTextLen": 300,
+      "bodyTextHash": "f89a0d43e8a1a04c5fdec9bcb74cebc30f62059797f397e204d173a5d91f1238",
+      "bodyTextPrefix": "Warrior Within Welcome Back, Warrior “You’re still here. That me",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/topbar-home-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/topbar-home.json"
+}

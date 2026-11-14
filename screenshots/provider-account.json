@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/tools/provider-account",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Warrior Within",
+      "hasCanvas": false,
+      "bodyTextLen": 214,
+      "bodyTextHash": "6a4c6c2a3034206b967a4720a82cd48a3d7f44324a780201027759245d58e7bb",
+      "bodyTextPrefix": "Warrior Within Account This is you. Edit it any time. Name Elena",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/provider-account.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Warrior Within",
+      "hasCanvas": false,
+      "bodyTextLen": 214,
+      "bodyTextHash": "6a4c6c2a3034206b967a4720a82cd48a3d7f44324a780201027759245d58e7bb",
+      "bodyTextPrefix": "Warrior Within Account This is you. Edit it any time. Name Elena",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/provider-account-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/provider-account.json"
+}

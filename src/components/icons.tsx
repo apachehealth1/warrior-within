@@ -1,0 +1,30 @@
+import {
+  BookOpen,
+  Building2,
+  Car,
+  DollarSign,
+  HeartPulse,
+  Home,
+  Leaf,
+  Mountain,
+  Phone,
+  Scale,
+  Target,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
+
+export const ICONS: Record<string, LucideIcon> = {
+  phone: Phone,
+  heart: HeartPulse,
+  book: BookOpen,
+  leaf: Leaf,
+  target: Target,
+  mountain: Mountain,
+  building: Building2,
+  home: Home,
+  dollar: DollarSign,
+  users: Users,
+  car: Car,
+  scale: Scale,
+};
