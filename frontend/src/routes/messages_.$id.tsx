@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Back, Screen } from "@/components/shell";
 import { THREADS } from "@/lib/content";
 import { useApp } from "@/lib/store";
-import { focusAdmission } from "@/services/admissions";
+import { focusAdmission, markRequestSeen, startAdmissions } from "@/services/admissions";
 import { markMessageRead, messageTime, startMessages, useMessages } from "@/services/messages";
 
 export const Route = createFileRoute("/messages_/$id")({ component: Thread });
@@ -28,6 +28,11 @@ function UpdateMessage({ id }: { id: string }) {
   }, []);
   useEffect(() => {
     if (message && !message.read) void markMessageRead(message.id);
+    // Reading the message covers the matching pop-up notification too.
+    if (message?.linkType === "admission") {
+      startAdmissions();
+      markRequestSeen(message.linkId);
+    }
   }, [message]);
 
   if (!message) {

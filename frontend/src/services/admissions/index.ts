@@ -189,16 +189,22 @@ const NOTIFY: Partial<Record<AdmissionEvent["type"], string>> = {
   declined: "Admission Request Declined",
 };
 
-export type AdmissionNotice = { key: string; requestId: string; title: string; text: string };
+export type AdmissionNotice = { key: string; requestId: string; title: string; text: string; keys: string[] };
+
+/** Marks every update on one request as seen (used when its newest update is dismissed or its message is opened). */
+export function markRequestSeen(requestId: string) {
+  const req = useAdmissions.getState().mine.find((r) => r.id === requestId);
+  if (req) markSeen(req.events.map((e) => eventKey(req.id, e)));
+}
 
 /** The newest provider update on the member's own requests that they haven't seen yet. */
 export function unseenNotice(mine: AdmissionRequest[], seen: string[]): AdmissionNotice | null {
   let best: { req: AdmissionRequest; event: AdmissionEvent } | null = null;
   for (const req of mine) {
-    for (const event of req.events) {
-      if (!NOTIFY[event.type] || seen.includes(eventKey(req.id, event))) continue;
-      if (!best || event.at > best.event.at) best = { req, event };
-    }
+    // Only a request's latest update can notify; older ones are out of date.
+    const latest = [...req.events].reverse().find((e) => NOTIFY[e.type]);
+    if (!latest || seen.includes(eventKey(req.id, latest))) continue;
+    if (!best || latest.at > best.event.at) best = { req, event: latest };
   }
   if (!best) return null;
   const { req, event } = best;
@@ -211,7 +217,7 @@ export function unseenNotice(mine: AdmissionRequest[], seen: string[]): Admissio
         : event.type === "declined"
           ? `${who} couldn't take your ${req.serviceLabel} request. Tap for next steps.`
           : `${who} is reviewing your ${req.serviceLabel} request.`;
-  return { key: eventKey(req.id, event), requestId: req.id, title: NOTIFY[event.type]!, text };
+  return { key: eventKey(req.id, event), requestId: req.id, title: NOTIFY[event.type]!, text, keys: req.events.map((e) => eventKey(req.id, e)) };
 }
 
 /** Plain-language status and next steps for the member. */

@@ -225,14 +225,14 @@ export function AdmissionBanner() {
         type="button"
         className="ride-banner-body"
         onClick={() => {
-          markSeen([notice.key]);
+          markSeen(notice.keys);
           void navigate({ to: "/tools/$page", params: { page: "admission-status" } });
         }}
       >
         <span className="font-display text-base font-semibold">{notice.title}</span>
         <span className="block text-sm">{notice.text}</span>
       </button>
-      <button type="button" className="ride-banner-close" aria-label="Dismiss" onClick={() => markSeen([notice.key])}>
+      <button type="button" className="ride-banner-close" aria-label="Dismiss" onClick={() => markSeen(notice.keys)}>
         ×
       </button>
     </div>
