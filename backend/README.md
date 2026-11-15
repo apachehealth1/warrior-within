@@ -1,6 +1,6 @@
 # Warrior Within — backend (PHP + MySQL)
 
-**Status: structure only.** The PHP code arrives in the next phase.
+**Status: release 1.0.0.** Plain PHP 8.1+, no add-on packages. See docs/ARCHITECTURE.md for the API and docs/SECURITY.md for protections.
 
 The backend serves only **shared demo data**: accounts, fictional persona choice, rides, and later
 other shared features. Health-type demo data stays on each person's device and never comes here.
@@ -12,7 +12,8 @@ other shared features. Health-type demo data stays on each person's device and n
 | `public/api/` | One small entry file (`index.php`) and `.htaccess`. No logic. | `public_html/api/` (inside the subdomain's web folder) | App Service web root |
 | `app/` | All PHP code, in layers: `Http/` (endpoints) → `Services/` (rules) → `Repositories/` (database access) → `Auth/` (sign-in) | `warrior-private/app/` — **above** the web folder, so it can't be opened from a browser | Same code |
 | `private/config.example.php` | A template for private settings | Copied **once** to `warrior-private/config.php` and filled in by hand. Never included in update ZIPs. | App Service settings |
-| `database/migrations/` | Numbered SQL files that **only add** tables or columns, never delete data | Run once each through phpMyAdmin (later, automatically) | Azure Database for MySQL |
+| `database/migrations/` | Numbered SQL files that **only add** tables or columns, never delete data | Applied automatically, once each, the first time the site runs after an install or update | Azure Database for MySQL |
+| `tests/api_test.py` | Automated API tests (run against a test install with an empty database) | Not uploaded | Same |
 
 ## Rules this backend will follow
 - Only the `Repositories/` layer talks to MySQL (via PDO prepared statements), so moving databases means changing one layer.

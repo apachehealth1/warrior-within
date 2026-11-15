@@ -10,13 +10,19 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AccountRouteImport } from './routes/account'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as ChangePasswordRouteImport } from './routes/change-password'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as ConsentRouteImport } from './routes/consent'
 import { Route as CrisisLinesRouteImport } from './routes/crisis-lines'
 import { Route as MedicalRouteImport } from './routes/medical'
 import { Route as MessagesRouteImport } from './routes/messages'
 import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as RegisterRouteImport } from './routes/register'
 import { Route as RemindersRouteImport } from './routes/reminders'
+import { Route as SetupRouteImport } from './routes/setup'
+import { Route as SignInRouteImport } from './routes/sign-in'
 import { Route as SnapRouteImport } from './routes/snap'
 import { Route as TrendsRouteImport } from './routes/trends'
 import { Route as ValleyMetroRouteImport } from './routes/valley-metro'
@@ -28,6 +34,21 @@ import { Route as ToolsPageRouteImport } from './routes/tools.$page'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountRoute = AccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChangePasswordRoute = ChangePasswordRouteImport.update({
+  id: '/change-password',
+  path: '/change-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CommunityRoute = CommunityRouteImport.update({
@@ -60,9 +81,24 @@ const ProfileRoute = ProfileRouteImport.update({
   path: '/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RemindersRoute = RemindersRouteImport.update({
   id: '/reminders',
   path: '/reminders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SetupRoute = SetupRouteImport.update({
+  id: '/setup',
+  path: '/setup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignInRoute = SignInRouteImport.update({
+  id: '/sign-in',
+  path: '/sign-in',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SnapRoute = SnapRouteImport.update({
@@ -103,13 +139,19 @@ const ToolsPageRoute = ToolsPageRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
+  '/admin': typeof AdminRoute
+  '/change-password': typeof ChangePasswordRoute
   '/community': typeof CommunityRoute
   '/consent': typeof ConsentRoute
   '/crisis-lines': typeof CrisisLinesRoute
   '/medical': typeof MedicalRoute
   '/messages': typeof MessagesRoute
   '/profile': typeof ProfileRouteWithChildren
+  '/register': typeof RegisterRoute
   '/reminders': typeof RemindersRoute
+  '/setup': typeof SetupRoute
+  '/sign-in': typeof SignInRoute
   '/snap': typeof SnapRoute
   '/trends': typeof TrendsRoute
   '/valley-metro': typeof ValleyMetroRoute
@@ -120,13 +162,19 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
+  '/admin': typeof AdminRoute
+  '/change-password': typeof ChangePasswordRoute
   '/community': typeof CommunityRoute
   '/consent': typeof ConsentRoute
   '/crisis-lines': typeof CrisisLinesRoute
   '/medical': typeof MedicalRoute
   '/messages': typeof MessagesRoute
   '/profile': typeof ProfileRouteWithChildren
+  '/register': typeof RegisterRoute
   '/reminders': typeof RemindersRoute
+  '/setup': typeof SetupRoute
+  '/sign-in': typeof SignInRoute
   '/snap': typeof SnapRoute
   '/trends': typeof TrendsRoute
   '/valley-metro': typeof ValleyMetroRoute
@@ -138,13 +186,19 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
+  '/admin': typeof AdminRoute
+  '/change-password': typeof ChangePasswordRoute
   '/community': typeof CommunityRoute
   '/consent': typeof ConsentRoute
   '/crisis-lines': typeof CrisisLinesRoute
   '/medical': typeof MedicalRoute
   '/messages': typeof MessagesRoute
   '/profile': typeof ProfileRouteWithChildren
+  '/register': typeof RegisterRoute
   '/reminders': typeof RemindersRoute
+  '/setup': typeof SetupRoute
+  '/sign-in': typeof SignInRoute
   '/snap': typeof SnapRoute
   '/trends': typeof TrendsRoute
   '/valley-metro': typeof ValleyMetroRoute
@@ -157,13 +211,19 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/account'
+    | '/admin'
+    | '/change-password'
     | '/community'
     | '/consent'
     | '/crisis-lines'
     | '/medical'
     | '/messages'
     | '/profile'
+    | '/register'
     | '/reminders'
+    | '/setup'
+    | '/sign-in'
     | '/snap'
     | '/trends'
     | '/valley-metro'
@@ -174,13 +234,19 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/account'
+    | '/admin'
+    | '/change-password'
     | '/community'
     | '/consent'
     | '/crisis-lines'
     | '/medical'
     | '/messages'
     | '/profile'
+    | '/register'
     | '/reminders'
+    | '/setup'
+    | '/sign-in'
     | '/snap'
     | '/trends'
     | '/valley-metro'
@@ -191,13 +257,19 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/account'
+    | '/admin'
+    | '/change-password'
     | '/community'
     | '/consent'
     | '/crisis-lines'
     | '/medical'
     | '/messages'
     | '/profile'
+    | '/register'
     | '/reminders'
+    | '/setup'
+    | '/sign-in'
     | '/snap'
     | '/trends'
     | '/valley-metro'
@@ -209,13 +281,19 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AccountRoute: typeof AccountRoute
+  AdminRoute: typeof AdminRoute
+  ChangePasswordRoute: typeof ChangePasswordRoute
   CommunityRoute: typeof CommunityRoute
   ConsentRoute: typeof ConsentRoute
   CrisisLinesRoute: typeof CrisisLinesRoute
   MedicalRoute: typeof MedicalRoute
   MessagesRoute: typeof MessagesRoute
   ProfileRoute: typeof ProfileRouteWithChildren
+  RegisterRoute: typeof RegisterRoute
   RemindersRoute: typeof RemindersRoute
+  SetupRoute: typeof SetupRoute
+  SignInRoute: typeof SignInRoute
   SnapRoute: typeof SnapRoute
   TrendsRoute: typeof TrendsRoute
   ValleyMetroRoute: typeof ValleyMetroRoute
@@ -231,6 +309,27 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account': {
+      id: '/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/change-password': {
+      id: '/change-password'
+      path: '/change-password'
+      fullPath: '/change-password'
+      preLoaderRoute: typeof ChangePasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/community': {
@@ -275,11 +374,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reminders': {
       id: '/reminders'
       path: '/reminders'
       fullPath: '/reminders'
       preLoaderRoute: typeof RemindersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/setup': {
+      id: '/setup'
+      path: '/setup'
+      fullPath: '/setup'
+      preLoaderRoute: typeof SetupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sign-in': {
+      id: '/sign-in'
+      path: '/sign-in'
+      fullPath: '/sign-in'
+      preLoaderRoute: typeof SignInRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/snap': {
@@ -347,13 +467,19 @@ const ProfileRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AccountRoute: AccountRoute,
+  AdminRoute: AdminRoute,
+  ChangePasswordRoute: ChangePasswordRoute,
   CommunityRoute: CommunityRoute,
   ConsentRoute: ConsentRoute,
   CrisisLinesRoute: CrisisLinesRoute,
   MedicalRoute: MedicalRoute,
   MessagesRoute: MessagesRoute,
   ProfileRoute: ProfileRouteWithChildren,
+  RegisterRoute: RegisterRoute,
   RemindersRoute: RemindersRoute,
+  SetupRoute: SetupRoute,
+  SignInRoute: SignInRoute,
   SnapRoute: SnapRoute,
   TrendsRoute: TrendsRoute,
   ValleyMetroRoute: ValleyMetroRoute,

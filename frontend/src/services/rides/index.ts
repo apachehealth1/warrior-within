@@ -5,7 +5,7 @@
  * rides are stored is a swappable "plug" in ./backends, chosen by src/services/config.ts:
  * - claude-preview: Claude's shared storage, live across devices (falls back to this-device)
  * - this-device:    this browser's localStorage (tabs of one browser stay in sync)
- * - php-api:        the PHP + MySQL backend for Namecheap — next phase
+ * - php-api:        the PHP + MySQL backend (Namecheap now, Azure later); needs a signed-in account
  *
  * All rides are fictional demo data. Nothing here contacts a real transportation service.
  */
@@ -13,7 +13,9 @@ import { create } from "zustand";
 import type { RideRequest } from "@/lib/store";
 import { appConfig } from "@/services/config";
 import { claudeBackend, type ClaudeDb } from "./backends/claude-preview";
+import { phpBackend } from "./backends/php-api";
 import { localBackend } from "./backends/this-device";
+import { accountsEnabled, onUserChange, useAuthStore } from "@/services/auth";
 import type { Mode, RideBackend, SharedRide } from "./types";
 
 export type { Mode, RideStatus, SharedRide } from "./types";
@@ -67,12 +69,38 @@ export const useRides = create<RideState>(() => ({
 
 let backend: RideBackend | null = null;
 let started = false;
+let stopCurrent: (() => void) | null = null;
+
+/** With accounts: connect while someone is signed in, and reconnect when the account changes. */
+function startPhp() {
+  const connect = (signedIn: boolean) => {
+    stopCurrent?.();
+    stopCurrent = null;
+    backend = null;
+    useRides.setState({ rides: [], selectedId: null, mode: "connecting", problem: null });
+    if (!signedIn) return;
+    const php = phpBackend();
+    backend = php;
+    stopCurrent = php.subscribe(
+      (rides) => useRides.setState({ mode: "shared", rides: sortRides(rides), problem: null }),
+      (message) => useRides.setState({ problem: message }),
+    );
+  };
+  onUserChange((user) => connect(Boolean(user && !user.mustChangePassword)));
+  const user = useAuthStore.getState().user;
+  connect(Boolean(user && !user.mustChangePassword));
+}
 
 /** Connect once per page load. Safe to call from any screen. */
 export function startRides() {
   if (started || typeof window === "undefined") return;
   started = true;
   useRides.setState({ myRideIds: readList(MINE_KEY), seenUpdates: readList(SEEN_KEY) });
+
+  if (accountsEnabled) {
+    startPhp();
+    return;
+  }
 
   const switchToThisDevice = (problem: string | null) => {
     backend = localBackend();
@@ -84,7 +112,6 @@ export function startRides() {
   };
 
   if (appConfig.dataSource !== "claude-preview") {
-    // "php-api" arrives in the next phase; until then every non-preview build uses this device.
     switchToThisDevice(null);
     return;
   }
@@ -129,6 +156,8 @@ function sortRides(rides: SharedRide[]) {
 
 function friendly(error: unknown): string {
   const code = (error as { code?: string } | null)?.code;
+  // Messages from the PHP backend are already written for people.
+  if (accountsEnabled && error instanceof Error && error.message) return error.message;
   if (code === "invalid_argument") {
     return "You can view this demo but not change it. Ask the owner to share it with you as a Contributor.";
   }
@@ -201,6 +230,11 @@ export function clearThisDevice() {
   writeList(MINE_KEY, []);
   writeList(SEEN_KEY, []);
   useRides.setState({ myRideIds: [], seenUpdates: [], selectedId: null });
+}
+
+/** Is this the viewer's own ride? (Account-based with the PHP backend; device-based otherwise.) */
+export function isMine(ride: SharedRide, myRideIds: string[]) {
+  return ride.mine ?? myRideIds.includes(ride.id);
 }
 
 export function selectRide(id: string | null) {

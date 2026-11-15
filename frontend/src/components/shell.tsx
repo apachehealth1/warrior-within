@@ -2,7 +2,7 @@ import { Link, useCanGoBack, useNavigate, useRouter, useRouterState, type LinkPr
 import { ChevronLeft, Home, MessageCircle, Star, User, Users } from "lucide-react";
 import type { ReactNode } from "react";
 import { RideBanner } from "@/components/ride-screens";
-import { hasRole, useAuth } from "@/services/auth";
+import { accountsEnabled, hasRole, useAuth } from "@/services/auth";
 
 const TABS = [
   { to: "/", label: "Home", icon: Home, match: (p: string) => p === "/" },
@@ -46,6 +46,7 @@ function TopBar() {
       >
         <ChevronLeft size={22} />
       </button>
+      {accountsEnabled ? <span className="demo-pill">Demo · fictional data</span> : null}
       {canSeeProvider ? (
         <Link to="/tools/$page" params={{ page: "provider" }} aria-label="Provider console" data-active={onProvider ? "true" : "false"}>
           <Star size={18} fill={onProvider ? "currentColor" : "none"} />

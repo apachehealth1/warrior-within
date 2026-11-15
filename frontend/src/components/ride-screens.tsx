@@ -8,7 +8,9 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { Screen } from "@/components/shell";
 import { Head } from "@/components/more-screens";
+import { hasRole, useAuth } from "@/services/auth";
 import {
+  isMine,
   markSeen,
   resetDemo,
   selectRide,
@@ -55,7 +57,7 @@ export function RideStatusScreen() {
   const rides = useRides((s) => s.rides);
   const mine = useRides((s) => s.myRideIds);
   const mode = useRides((s) => s.mode);
-  const myRides = rides.filter((ride) => mine.includes(ride.id));
+  const myRides = rides.filter((ride) => isMine(ride, mine));
 
   useEffect(() => {
     startRides();
@@ -141,7 +143,7 @@ export function RideBanner() {
     startRides();
   }, []);
 
-  const ride = rides.find((item) => mine.includes(item.id) && item.status !== "pending" && !seen.includes(updateKey(item)));
+  const ride = rides.find((item) => isMine(item, mine) && item.status !== "pending" && !seen.includes(updateKey(item)));
   if (!ride) return null;
   const accepted = ride.status === "accepted";
 
@@ -177,6 +179,8 @@ export function TransportationScreen() {
   const mode = useRides((s) => s.mode);
   const navigate = useNavigate();
   const [confirmReset, setConfirmReset] = useState(false);
+  // Reset Demo clears everyone's rides, so it's for administrators (everyone in the open preview demo).
+  const canReset = hasRole(useAuth(), "admin");
   const [message, setMessage] = useState<string | null>(null);
 
   useEffect(() => {
@@ -191,6 +195,11 @@ export function TransportationScreen() {
     if (known.current) {
       const arrived = rides.find((item) => !known.current!.has(item.id) && item.status === "pending");
       if (arrived) selectRide(arrived.id);
+    } else {
+      // Opening the screen: if a request is waiting, show the newest one first.
+      const waiting = rides.find((item) => item.status === "pending");
+      const current = rides.find((item) => item.id === useRides.getState().selectedId);
+      if (waiting && current?.status !== "pending") selectRide(waiting.id);
     }
     known.current = ids;
   }, [mode, rides]);
@@ -276,7 +285,7 @@ export function TransportationScreen() {
           </article>
         ) : null}
 
-        <div className="mt-4">
+        {canReset ? <div className="mt-4">
           {confirmReset ? (
             <div className="card px-4 py-3 text-center text-sm text-ink">
               <p className="font-bold">Clear all demo ride requests?</p>
@@ -304,7 +313,7 @@ export function TransportationScreen() {
             </button>
           )}
           {message ? <p className="mt-2 text-center text-sm font-semibold text-ink">{message}</p> : null}
-        </div>
+        </div> : null}
       </div>
     </Screen>
   );

@@ -298,3 +298,15 @@ button:disabled {
   from { opacity: 0; transform: translateY(-0.5rem); }
   to { opacity: 1; transform: none; }
 }
+
+/* Signed-in demo (Namecheap): small "Demo · fictional data" label in the top bar (added; no existing styles changed) */
+.demo-pill {
+  border-radius: 999px;
+  background: color-mix(in srgb, white 78%, transparent);
+  color: var(--color-teal-deep);
+  padding: 0.3rem 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 6px 16px rgba(22, 48, 68, 0.08);
+}

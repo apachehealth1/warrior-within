@@ -14,6 +14,8 @@ export type SharedRide = Omit<RideRequest, "status"> & {
   vehicle?: string;
   pickupWindow?: string;
   declineReason?: string;
+  /** Set by the PHP backend: true when the signed-in account requested this ride. */
+  mine?: boolean;
 };
 
 export type Mode = "connecting" | "shared" | "this-device";

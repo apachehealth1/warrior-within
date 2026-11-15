@@ -1,5 +1,17 @@
 # Changelog
 
+## November 14, 2026: Release 1.0.0, PHP backend and invite-only accounts
+- PHP 8.1+ backend with MySQL, in layers (endpoints → rules → database access → sign-in). No add-on packages needed.
+- Invite-only accounts: administrator setup screen (one-time), invitations (member or provider), registration with a fictional persona and fictional-data agreement, sign in/out, change password, My Account.
+- Administrator Tools: invitations (create, revoke), accounts (role, turn off/on, temporary-password reset), data export, Reset Demo Rides.
+- Provider screens restricted to provider and administrator accounts (checked by the server).
+- Ride requests between accounts and devices via MySQL (checked every 3 seconds).
+- Device-only data now has a separate slot per account on each device.
+- "Demo · fictional data" label on every signed-in screen; demonstration notices on account forms.
+- Security: Argon2id passwords, secure sessions, CSRF and origin checks, rate limits, audit log, strict security headers, private folder outside the website.
+- Namecheap release package (`scripts/build-release.sh`) and step-by-step guide. Update-safe by design, and tested.
+- Tested locally (79 API checks, 41 browser checks, update safety, pixel comparisons). See TESTING.md.
+
 ## November 14, 2026: Code reorganization (no visual changes)
 - Backup created first: `warrior-within-backup-2026-11-14.zip` (tag `v1-preview-working`), tested by restoring and rebuilding it.
 - App moved into `frontend/` as a plain React website; `backend/` and `docs/` added.

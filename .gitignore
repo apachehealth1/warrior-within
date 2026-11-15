@@ -5,3 +5,4 @@ dist/
 !.env.example
 # Private backend settings never go in the code history
 backend/private/config.php
+release/

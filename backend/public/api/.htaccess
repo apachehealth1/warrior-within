@@ -1,0 +1,6 @@
+# Warrior Within API folder: only index.php may run; no folder listings.
+Options -Indexes
+DirectoryIndex index.php
+<FilesMatch "^(?!index\.php$).+">
+  Require all denied
+</FilesMatch>

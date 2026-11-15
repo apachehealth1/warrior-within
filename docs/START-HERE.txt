@@ -1,0 +1,25 @@
+WARRIOR WITHIN — NAMECHEAP DEMO PACKAGE (release 1.0.0)
+Demonstration only. Fictional data only. Not for real patient information.
+
+This ZIP contains:
+  demo.warriorwith.in/   The website (the subdomain's web folder). Includes api/ for the server.
+  warrior-private/       Server code and settings TEMPLATE. Must sit NEXT TO the website folder,
+                         never inside public_html or inside demo.warriorwith.in.
+  START-HERE.txt         This note (safe to delete).
+
+It never contains config.php, the database, or anyone's data. Extracting it cannot overwrite them.
+
+FIRST-TIME SETUP (full guide: DEPLOY-NAMECHEAP.md)
+  1. cPanel: create subdomain demo.warriorwith.in with document root "demo.warriorwith.in".
+  2. cPanel: SSL/TLS Status - get a certificate for the subdomain (padlock).
+  3. cPanel: MySQL Database Wizard - create database + user (ALL PRIVILEGES). Write them down.
+  4. File Manager (show hidden files): upload this ZIP to your HOME folder (the one containing
+     public_html) and Extract there.
+  5. warrior-private: copy config.example.php to config.php, edit it, fill in the database
+     details, app_url and a long setup_code you invent.
+  6. Visit https://demo.warriorwith.in/api/?r=session - should show "ok":true.
+  7. Visit https://demo.warriorwith.in - First-Time Setup - create your administrator account.
+
+UPDATES
+  Back up first (phpMyAdmin Export + File Manager Compress), then upload the new ZIP to the home
+  folder and Extract over the old files. Settings, database and accounts are kept.

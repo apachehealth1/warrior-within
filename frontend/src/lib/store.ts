@@ -141,7 +141,7 @@ type State = {
   signConsent: (method: "digital" | "verbal", signature?: string) => void;
 };
 
-const profile: Profile = {
+export const DEFAULT_PROFILE: Profile = {
   fullName: 'Joseph "Joe" Running Deer',
   dob: "August 15, 1995",
   tribal: "Navajo Nation (Diné)",
@@ -161,7 +161,7 @@ const profile: Profile = {
 export const useApp = create<State>()(
   persist(
     (set) => ({
-      profile,
+      profile: DEFAULT_PROFILE,
       medications: [
         { id: "m1", name: "Naltrexone 50mg", instructions: "Once daily" },
         { id: "m2", name: "Metformin 500mg", instructions: "Twice daily with meals" },

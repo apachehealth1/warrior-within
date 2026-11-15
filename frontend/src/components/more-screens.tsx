@@ -7,6 +7,7 @@ import { openPhoneLink } from "@/lib/call";
 import { Screen } from "@/components/shell";
 import { useApp, type Admission, type RideRequest } from "@/lib/store";
 import { ratingLabel, REVIEWS, stars } from "@/lib/reviews";
+import { accountsEnabled, hasRole, useAuth } from "@/services/auth";
 import { acceptRide, DEMO_COMPANIES, declineRide, rideWindow, selectRide, startRides, submitRide, useRides } from "@/services/rides";
 
 export function Head({ title, sub }: { title: string; sub?: string }) {
@@ -912,6 +913,7 @@ const PROVIDER_LINKS = [
 ];
 
 export function ProviderScreen() {
+  const auth = useAuth();
   const account = useApp((s) => s.providerAccount);
   const practice = useApp((s) => s.practice);
   return (
@@ -924,6 +926,12 @@ export function ProviderScreen() {
           <Link to="/tools/$page" params={{ page: "provider-practice" }} className="btn ghost">Practice</Link>
         </div>
         <div className="mt-4 flex flex-col gap-2">
+          {accountsEnabled && hasRole(auth, "admin") ? (
+            <Link to="/admin" className="card block px-4 py-3 text-ink no-underline">
+              <p className="font-bold">Administrator Tools</p>
+              <p className="text-sm">Invitations, accounts, roles, password resets and data export.</p>
+            </Link>
+          ) : null}
           {PROVIDER_LINKS.map((item) => (
             <Link key={item.page} to="/tools/$page" params={{ page: item.page }} className="card block px-4 py-3 text-ink no-underline">
               <p className="font-bold">{item.title}</p>

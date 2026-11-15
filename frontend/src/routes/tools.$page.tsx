@@ -32,6 +32,8 @@ import {
   VirtualScreen,
 } from "@/components/more-screens";
 import { Screen } from "@/components/shell";
+import { AccessDenied } from "@/components/account-screens";
+import { hasRole, useAuth } from "@/services/auth";
 import { RideStatusScreen, TransportationScreen } from "@/components/ride-screens";
 
 const PAGES = {
@@ -69,10 +71,18 @@ const PAGES = {
   "peer-dash": PeerDash,
 } as const;
 
+/** Screens only provider and administrator accounts may open. */
+const PROVIDER_PAGES = new Set([
+  "provider", "provider-dash", "provider-account", "provider-practice", "outreach", "case", "soap",
+  "peer-dash", "ride-review", "admission-review", "transportation",
+]);
+
 export const Route = createFileRoute("/tools/$page")({ component: ToolPage });
 
 function ToolPage() {
   const { page } = Route.useParams();
+  const auth = useAuth();
+  if (PROVIDER_PAGES.has(page) && !hasRole(auth, "provider")) return <AccessDenied what="The provider console" />;
   const View = PAGES[page as keyof typeof PAGES];
   if (!View) {
     return (

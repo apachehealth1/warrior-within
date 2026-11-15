@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { accountsEnabled, hasRole, useAuth } from "@/services/auth";
 import { useState } from "react";
 import { Peaks } from "@/components/brand";
 import { Screen } from "@/components/shell";
@@ -46,6 +47,7 @@ const SECTIONS: { title: string; fields: { key: keyof Profile; label: string; pl
 function ProfilePage() {
   const profile = useApp((s) => s.profile);
   const setProfile = useApp((s) => s.setProfile);
+  const auth = useAuth();
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState<Profile>(profile);
 
@@ -117,9 +119,16 @@ function ProfilePage() {
               <button className="btn ghost mt-3 w-full" type="button" onClick={openEditor}>
                 Edit Profile
               </button>
-              <Link to="/tools/$page" params={{ page: "provider" }} className="btn ghost mt-3 w-full">
-                Provider tools
-              </Link>
+              {hasRole(auth, "provider") ? (
+                <Link to="/tools/$page" params={{ page: "provider" }} className="btn ghost mt-3 w-full">
+                  Provider tools
+                </Link>
+              ) : null}
+              {accountsEnabled ? (
+                <Link to="/account" className="btn ghost mt-3 w-full">
+                  My Account &amp; Sign Out
+                </Link>
+              ) : null}
             </>
           )}
         </article>
