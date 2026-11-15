@@ -69,8 +69,21 @@ final class AdminService
         $this->security->audit((int) $admin['id'], 'invite_revoked', "#$id", $this->ip);
     }
 
+    public function roleOf(int $id): string
+    {
+        return (string) $this->target($id)['role'];
+    }
+
     public function listUsers(): array
     {
+        $profiles = [];
+        foreach ((new \WarriorWithin\Repositories\AdmissionRepository())->allProfiles() as $p) {
+            $profiles[(int) $p['user_id']] = [
+                'facilityId' => $p['facility_id'],
+                'facilityName' => Facilities::name($p['facility_id']),
+                'categories' => array_values(array_filter(explode(',', (string) $p['categories']))),
+            ];
+        }
         return array_map(static fn(array $u): array => [
             'id' => (int) $u['id'],
             'email' => $u['email'],
@@ -81,6 +94,7 @@ final class AdminService
             'mustChangePassword' => (int) $u['must_change_password'] === 1,
             'createdAt' => $u['created_at'] . 'Z',
             'lastLoginAt' => $u['last_login_at'] !== null ? $u['last_login_at'] . 'Z' : null,
+            'providerProfile' => $profiles[(int) $u['id']] ?? null,
         ], $this->users->all());
     }
 
@@ -133,13 +147,14 @@ final class AdminService
         $this->security->audit((int) $admin['id'], 'export', '', $this->ip);
         return [
             'format' => 'warrior-within-demo-export',
-            'formatVersion' => 1,
+            'formatVersion' => 2, // 2 adds admissionRequests (with history) and providerProfile on users
             'appVersion' => Config::version(),
             'exportedAt' => gmdate('c'),
             'note' => 'Fictional demonstration data only. Passwords and invitation codes are not included; people set new passwords after a migration.',
             'users' => $this->listUsers(),
             'invites' => $this->listInvites(),
             'rides' => array_map([RideService::class, 'present'], $this->rides->all()),
+            'admissionRequests' => (new AdmissionService(new \WarriorWithin\Repositories\AdmissionRepository(), $this->security, $this->ip))->adminOverview(),
         ];
     }
 

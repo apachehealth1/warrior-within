@@ -4,12 +4,14 @@ declare(strict_types=1);
 namespace WarriorWithin\Http;
 
 use WarriorWithin\Auth\SessionManager;
+use WarriorWithin\Repositories\AdmissionRepository;
 use WarriorWithin\Repositories\Database;
 use WarriorWithin\Repositories\InviteRepository;
 use WarriorWithin\Repositories\RideRepository;
 use WarriorWithin\Repositories\SecurityRepository;
 use WarriorWithin\Repositories\UserRepository;
 use WarriorWithin\Services\AccountService;
+use WarriorWithin\Services\AdmissionService;
 use WarriorWithin\Services\AdminService;
 use WarriorWithin\Services\RateLimiter;
 use WarriorWithin\Services\RideService;
@@ -67,8 +69,9 @@ final class Api
             $accounts = new AccountService($users, new InviteRepository(), $session, $limiter, $security, $ip);
             $rides = new RideService(new RideRepository(), $security, $ip);
             $admin = new AdminService($users, new InviteRepository(), new RideRepository(), $security, $ip);
+            $admissions = new AdmissionService(new AdmissionRepository(), $security, $ip);
 
-            $result = self::route($method, $route, $body, $session, $accounts, $rides, $admin);
+            $result = self::route($method, $route, $body, $session, $accounts, $rides, $admin, $admissions);
             if ($result instanceof Download) {
                 $result->send();
                 return;
@@ -83,7 +86,7 @@ final class Api
     }
 
     /** @param array<string,mixed> $in */
-    private static function route(string $method, string $route, array $in, SessionManager $session, AccountService $accounts, RideService $rides, AdminService $admin): mixed
+    private static function route(string $method, string $route, array $in, SessionManager $session, AccountService $accounts, RideService $rides, AdminService $admin, AdmissionService $admissions): mixed
     {
         $m = [];
         return match (true) {
@@ -111,6 +114,24 @@ final class Api
             $method === 'POST' && (bool) preg_match('#^rides/(ride-[a-z0-9-]{6,40})/(accept|decline)$#', $route, $m) => $m[2] === 'accept'
                 ? $rides->accept($session->requireRole('provider', 'admin'), $m[1], $in)
                 : $rides->decline($session->requireRole('provider', 'admin'), $m[1], $in),
+
+            // --- Admission requests (routing and scope are enforced inside AdmissionService)
+            $method === 'GET' && $route === 'admissions' => $admissions->overviewFor($session->requireUser()),
+            $method === 'POST' && $route === 'admissions' => $admissions->create($session->requireUser(), $in),
+            $method === 'POST' && (bool) preg_match('#^admissions/(adm-[a-f0-9]{16})/(review|accept|decline|more-info|reply)$#', $route, $m) => match ($m[2]) {
+                'review' => $admissions->review($session->requireRole('provider', 'admin'), $m[1]),
+                'accept' => $admissions->accept($session->requireRole('provider', 'admin'), $m[1], $in),
+                'decline' => $admissions->decline($session->requireRole('provider', 'admin'), $m[1], $in),
+                'more-info' => $admissions->moreInfo($session->requireRole('provider', 'admin'), $m[1], $in),
+                default => $admissions->reply($session->requireUser(), $m[1], $in),
+            },
+            $method === 'GET' && $route === 'admin/admissions' => self::adminOnly($session, fn() => $admissions->adminOverview()),
+            $method === 'POST' && $route === 'admin/admissions/reset' => ['deleted' => $admissions->reset($session->requireRole('admin'))],
+            $method === 'POST' && (bool) preg_match('#^admin/users/(\d+)/provider-profile$#', $route, $m) => (function () use ($admissions, $admin, $session, $m, $in) {
+                $actor = $session->requireRole('admin');
+                $admissions->setProfile($actor, (int) $m[1], $in, $admin->roleOf((int) $m[1]));
+                return ['updated' => true];
+            })(),
 
             // --- Administration
             $method === 'GET' && $route === 'admin/users' => self::adminOnly($session, fn() => $admin->listUsers()),
