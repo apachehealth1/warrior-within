@@ -10,7 +10,7 @@ _Last updated: November 15, 2026 (release 1.1.0). Step-by-step 1.0.1 → 1.1.0 g
 | `warrior-within-source-1.0.0.zip` | Source code of release 1.0.0 with full history (tag `v3-backend-1.0.0`) | Sent November 14, 2026 |
 | `warrior-within-source-1.0.1.zip` | Source code of release 1.0.1 with full history (tag `v3.1-help-subdomain-1.0.1`) | Sent with the 1.0.1 package |
 | `warrior-within-source-1.1.0.zip` | Source code of release 1.1.0 with full history (tag `v4-release-1.1.0`) | Sent with the 1.1.0 package |
-| Release ZIPs | Each Namecheap release. **1.1.0 is an update for the installed 1.0.1 site.** **Install `warrior-within-namecheap-1.0.1.zip`** (for help.warriorwith.in); the earlier 1.0.0 ZIP used the old folder name and should not be installed | Keep every one you install; it's how you roll back |
+| Release ZIPs | Each Namecheap release. **Current: `warrior-within-namecheap-1.1.0.zip`**, an update installed over the live 1.0.1 site (UPGRADE-NAMECHEAP-1.1.0.md). Keep `warrior-within-namecheap-1.0.1.zip`: it's the rollback. The earlier 1.0.0 ZIP used the old folder name and should never be installed | Keep every one you install; it's how you roll back |
 | Original GitHub repository | `apachehealth1/warrior-app-testing26` | Never modified |
 
 ## How updates protect your data (built in and tested)
