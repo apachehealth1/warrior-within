@@ -6,7 +6,7 @@
  * Built from the app's existing header, card, button and field styles.
  */
 import { Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Head } from "@/components/more-screens";
 import { Screen } from "@/components/shell";
 import type { AdminUser } from "@/services/admin";
@@ -147,10 +147,14 @@ export function MyAdmissionsScreen() {
     return () => clearJustSubmitted();
   }, []);
 
-  // Opening this screen counts as seeing the updates shown on it.
+  // Opening this screen counts as seeing the updates already there. An update that arrives
+  // while the member is watching still pops up as a notification (same as rides).
+  const checked = useRef(false);
   useEffect(() => {
-    if (mine.length) markSeen(mine.flatMap((r) => r.events.map((e) => eventKey(r.id, e))));
-  }, [mine]);
+    if (checked.current || !ready) return;
+    checked.current = true;
+    markSeen(mine.flatMap((r) => r.events.map((e) => eventKey(r.id, e))));
+  }, [ready, mine]);
 
   return (
     <Screen nav>
