@@ -89,7 +89,7 @@ function ShareMedical() {
             <label className="font-bold" htmlFor={`${toId}-subject`}>
               Subject:
             </label>
-            <input id={`${toId}-subject`} className="field mt-1" value={MEDICAL_SHARE_SUBJECT} readOnly aria-readonly="true" />
+            <textarea id={`${toId}-subject`} className="field mt-1 resize-none" rows={2} value={MEDICAL_SHARE_SUBJECT} readOnly aria-readonly="true" />
           </div>
 
           <div>
