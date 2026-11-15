@@ -1,5 +1,30 @@
 # Testing record
 
+## Release 1.1.0: November 15, 2026 (update for help.warriorwith.in)
+Tested **locally** on a copy of the Namecheap layout (Apache + `.htaccess`, PHP 8.3, MariaDB, HTTPS,
+`help.warriorwith.in` beside `warrior-private`), installing by extracting the actual release ZIP. Not
+yet tested on Namecheap. Each test ran separately, with a time limit, on a fresh install unless noted.
+
+| Check | Result |
+|---|---|
+| Package contents | Website + private folder + START-HERE only; no `config.php`, data, sessions, logs, tests or source maps; no `demo.warriorwith.in`; `app_url` template `https://help.warriorwith.in`; VERSION 1.1.0; no email-sending code |
+| **Upgrade from 1.0.1 data** (1.0.1 ZIP + saved 1.0.1 database: 3 accounts, 2 invitations, 2 rides, 19 log entries; then 1.1.0 ZIP extracted over it) | `config.php` byte-for-byte unchanged; accounts, password hashes, invitations, rides, earlier log entries and existing table layouts identical; four new tables added; all three accounts sign in with their original passwords; wrong password still refused |
+| Same ZIP extracted twice | No data changed; no database step repeated; sign-ins kept |
+| Rollback: 1.0.1 files over 1.1.0 | 1.0.1 runs normally with the new tables present; sign-ins and rides work |
+| Rollback: database (empty, then import a Quick-style export taken before the update) | Data identical to before the update; re-upgrade afterwards works |
+| Database restored while 1.1.0 files stay | New tables re-created automatically (this failed before the fix below) |
+| Backend API tests (`api_test.py`) | **79 / 79 passed** |
+| Admission rules (`admissions_test.py`) | **58 / 58 passed**: routing scope, out-of-scope = not found, first acceptance wins, duplicates refused, member replies, history, admin overview |
+| Member messages (`messages_test.py`) | **26 / 26 passed**: created only on real status changes, once, in the same database step; each member sees and marks only their own |
+| Browser: original features, three people | **41 / 41 passed** |
+| Browser: admission requests, six people | **41 / 41 passed** |
+| Browser: Messages notifications | **25 / 25 passed** (unread count, read clears it, six samples unchanged, privacy) |
+| Browser: Share My Info | **22 / 22 passed**, including: during compose and send only 3 routine GET requests; no request contained medical information or the recipient; nothing went to any other site. Afterwards no medical details or recipient in the database, server logs or session files |
+| Claude preview (approved by the owner) | Share 5/5, admissions 8/8, rides 22/22, Messages 12/12; pixel comparison 219/228 identical to the previous approved preview (differences: the new button label and the animated charts) |
+
+### Bug found and fixed during release testing
+1. **Restoring a database backup could leave new tables missing.** The server skipped the database-upgrade check when a note in `warrior-private/logs/` said it was done. After restoring an older backup, that note was wrong, and admissions/Messages failed. It now asks the database itself (one tiny lookup per request). Verified with the rollback tests above.
+
 ## Release 1.0.1: November 14, 2026 (packaging for help.warriorwith.in)
 Same app code as 1.0.0; only the package's website folder name, the settings template's `app_url`
 and the documentation changed. Re-verified **locally** with the website folder named

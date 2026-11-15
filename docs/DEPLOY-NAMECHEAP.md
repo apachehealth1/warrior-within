@@ -1,6 +1,9 @@
 # Deploying Warrior Within to Namecheap Stellar (help.warriorwith.in)
 
-_Release 1.0.1 · Last updated November 14, 2026._
+_Release 1.1.0 · Last updated November 15, 2026._
+
+> **Updating the existing 1.0.1 site?** Use **UPGRADE-NAMECHEAP-1.1.0.md** instead. This guide is
+> for a brand-new installation only.
 
 This guide uses only cPanel screens in your web browser. You will not type any commands.
 Plan for about 30–40 minutes. Do the steps in order, and stop if something doesn't match what's
@@ -20,7 +23,7 @@ described.
 | Private folder (created by the ZIP, next to the web folder) | `/home/warrkxwp/warrior-private` |
 
 ## What's in the ZIP
-`warrior-within-namecheap-1.0.1.zip` contains exactly three things at its top level:
+`warrior-within-namecheap-1.1.0.zip` contains exactly three things at its top level:
 
 | Item | What it is | Where it ends up |
 |---|---|---|
@@ -57,7 +60,7 @@ You do **not** need to import anything: the app creates its own tables the first
 
 ## Step 4: Upload the ZIP (3 min)
 1. File Manager → go to your **home folder** `/home/warrkxwp` (the one that contains `public_html` and `help.warriorwith.in`). Not inside either of them.
-2. Click **Upload** and choose `warrior-within-namecheap-1.0.1.zip`. Wait for 100%, then go back to File Manager.
+2. Click **Upload** and choose `warrior-within-namecheap-1.1.0.zip`. Wait for 100%, then go back to File Manager.
 
 ## Step 5: Extract it (2 min)
 1. In `/home/warrkxwp`, right-click the ZIP → **Extract** → the destination must be `/home/warrkxwp` → **Extract Files**.
@@ -101,6 +104,9 @@ how long it's valid → **Create Invitation**. Copy the **link** (it starts with
 and expires.
 
 Change roles, turn accounts off or on, or give someone a temporary password under **Accounts**.
+
+For each **provider** account, set its **Admission routing** under **Accounts** (facility and
+the request types it receives) → **Save Routing**. Until then, admission requests reach no provider.
 
 ## Step 10: Live-site checklist (test on Namecheap)
 On your phone **and** computer:

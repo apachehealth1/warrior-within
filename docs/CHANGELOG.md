@@ -1,5 +1,13 @@
 # Changelog
 
+## November 15, 2026: Release 1.1.0 (update for the 1.0.1 site at help.warriorwith.in)
+- **Admission requests:** one admission/referral form for BHRF, residential, IOP, outpatient/MAT and counseling, reached from Treatment Options, Recovery Housing, IOP and counseling screens. Requests go to one chosen facility or to every provider handling that category; scope enforced by the server; first acceptance wins; Mark Under Review, Request More Info (member replies), Accept Referral, Decline/Pass; full history; My Admission Requests for members; Admission Requests in the provider console; Administrator Tools: provider admission routing and an all-requests overview. Form no longer asks for insurance, ethnicity or tribal affiliation.
+- **Messages notifications:** when a provider responds to an admission or ride request, the member gets a permanent message in Messages (who responded, the status, next steps), plus an unread count on the Messages tab. Written in the same database step as the response, never duplicated, private to each member. The six sample conversations are unchanged.
+- **Share My Info:** the My Medical Information button is now "Share My Info" and opens an email-style screen (To, fixed Subject, read-only summary built from My Medical Information). Sending is simulated: no email, nothing leaves the device.
+- **Update safety fix:** the server now asks the database which changes it already has (instead of a note in `logs/`), so restoring a database backup can never leave new tables missing.
+- Database: four new tables (`provider_profiles`, `admission_requests`, `admission_events`, `member_messages`), added automatically; nothing existing changes. No `config.php` changes.
+- New guide: UPGRADE-NAMECHEAP-1.1.0.md. Tested locally: upgrade from 1.0.1 data, rollback both ways, 163 server checks and 129 browser checks. See TESTING.md.
+
 ## November 14, 2026: Release 1.0.1, packaged for help.warriorwith.in
 - Website folder in the ZIP renamed to `help.warriorwith.in` (the existing subdomain's document root `/home/warrkxwp/help.warriorwith.in`); settings template `app_url` is `https://help.warriorwith.in`.
 - Deployment guide rewritten for the existing subdomain (HTTPS already working); new first step checks the folder's existing contents.

@@ -1,4 +1,4 @@
-# Security measures (release 1.0.0)
+# Security measures (release 1.1.0)
 
 _Warrior Within is a demonstration with fictional data. These measures protect demo accounts and
 make the demo trustworthy; they are not a HIPAA program (see AZURE-MIGRATION.md)._
@@ -20,9 +20,11 @@ make the demo trustworthy; they are not a HIPAA program (see AZURE-MIGRATION.md)
 ## Access control (checked by the server, not just hidden in the app)
 | Who | May |
 |---|---|
-| Member (patient) | Their own rides; their own account |
-| Provider | Everything a member may, plus all rides and accepting or declining them |
-| Administrator | Everything, plus invitations, accounts, roles, resets, export, Reset Demo Rides |
+| Member (patient) | Their own rides, admission requests and messages; their own account |
+| Provider | Everything a member may, plus all rides and accepting or declining them, plus admission requests routed to **their** facility or categories only (others answer "not found") |
+| Administrator | Everything, plus invitations, accounts, roles, provider admission routing, resets, export, Reset Demo Rides, all admission requests |
+
+Release 1.1.0 additions, all enforced on the server: one open admission request per member, service and provider; the first provider to accept a network request wins (atomic, so two acceptances can't both succeed); each member can read and mark read only their own messages; a provider-response message is written in the same database transaction as the status change, and only once.
 
 ## Web protections
 - **CSRF:** every change request needs the session's secret token in a header, must be JSON, and must come from the site's own address (Origin check).
@@ -36,11 +38,11 @@ make the demo trustworthy; they are not a HIPAA program (see AZURE-MIGRATION.md)
 - **Audit log:** sign-ins (including failures), registrations, admin actions and ride decisions are recorded with time and network address (no passwords).
 
 ## Data minimisation
-- Health-type information (medical details, journal, mood, goals, reminders, consent) never leaves the device.
-- The server stores: email, display name, role, persona choice, password hash, invitations, rides (fictional), rate-limit counters, audit log.
+- Health-type information (medical details, journal, mood, goals, reminders, consent) never leaves the device. **Share My Info** (1.1.0) is a simulation: no email is sent, there is no email code or email service in the app, and the summary and recipient never leave the device. It is built behind one swappable service (`frontend/src/services/medical-share.ts`) so a secure service could be added later, deliberately and with review.
+- The server stores: email, display name, role, persona choice, password hash, invitations, rides (fictional), admission requests and their history (fictional; no insurance, diagnoses or medical records), provider routing, provider-response messages, rate-limit counters, audit log.
 - The export file contains no password hashes or invitation codes.
 
 ## Known limits of a shared-hosting demo
 - Updates arrive by checking every 3 seconds, not instant push.
-- No email (password resets are handled by the admin).
+- No email of any kind (password resets are handled by the admin; Share My Info is simulated).
 - No two-factor sign-in; worth adding before any real-data use.
