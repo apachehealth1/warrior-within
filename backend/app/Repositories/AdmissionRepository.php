@@ -138,13 +138,14 @@ final class AdmissionRepository
 
     // ---------- history ----------
 
-    public function addEvent(string $requestId, ?int $actorId, string $actorName, ?string $facilityId, string $type, string $message, int $nowMs): void
+    public function addEvent(string $requestId, ?int $actorId, string $actorName, ?string $facilityId, string $type, string $message, int $nowMs): int
     {
         Database::run(
             'INSERT INTO admission_events (request_id, actor_user_id, actor_name, facility_id, type, message, created_at)
              VALUES (:r, :a, :n, :f, :t, :m, :c)',
             ['r' => $requestId, 'a' => $actorId, 'n' => $actorName, 'f' => $facilityId, 't' => $type, 'm' => $message, 'c' => $nowMs],
         );
+        return Database::lastId();
     }
 
     /** @param list<string> $ids @return array<string, list<array<string,mixed>>> */

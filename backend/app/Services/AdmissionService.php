@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace WarriorWithin\Services;
 
 use WarriorWithin\Repositories\AdmissionRepository;
+use WarriorWithin\Repositories\MessageRepository;
 use WarriorWithin\Repositories\SecurityRepository;
 use WarriorWithin\Support\ApiError;
 
@@ -21,11 +22,15 @@ final class AdmissionService
 {
     private const OPEN = ['submitted', 'under_review', 'more_info'];
 
+    private readonly MessageService $messages;
+
     public function __construct(
         private readonly AdmissionRepository $repo,
         private readonly SecurityRepository $security,
         private readonly string $ip,
+        ?MessageService $messages = null,
     ) {
+        $this->messages = $messages ?? new MessageService(new MessageRepository());
     }
 
     // ---------- reading ----------
@@ -140,13 +145,16 @@ final class AdmissionService
 
     // ---------- provider actions ----------
 
-    /** A provider opened the request: Submitted → Under Review (once). @param array<string,mixed> $user */
+    /** The provider marks the request Under Review (an explicit action; only from Submitted). @param array<string,mixed> $user */
     public function review(array $user, string $id): array
     {
         [$r, $facility] = $this->actionable($user, $id);
-        if ($this->repo->transition($id, ['submitted'], 'under_review', self::nowMs())) {
-            $this->repo->addEvent($id, (int) $user['id'], (string) $user['display_name'], $facility, 'review_started', '', self::nowMs());
-        }
+        MessageService::transaction(function () use ($user, $id, $r, $facility): void {
+            if ($this->repo->transition($id, ['submitted'], 'under_review', self::nowMs())) {
+                $eventId = $this->repo->addEvent($id, (int) $user['id'], (string) $user['display_name'], $facility, 'review_started', '', self::nowMs());
+                $this->messages->admission($r, 'review_started', $facility, '', $eventId);
+            }
+        });
         return $this->providerView($user, $id);
     }
 
@@ -161,10 +169,13 @@ final class AdmissionService
         $now = self::nowMs();
         // One database step: succeeds only while the request is still open. If two providers press
         // Accept at the same moment, exactly one of them wins.
-        if (!$this->repo->transition($id, self::OPEN, 'accepted', $now, (int) $user['id'], $facility)) {
-            throw ApiError::conflict('Another provider has already responded to this request.');
-        }
-        $this->repo->addEvent($id, (int) $user['id'], (string) $user['display_name'], $facility, 'accepted', $message, $now);
+        MessageService::transaction(function () use ($user, $id, $r, $facility, $message, $now): void {
+            if (!$this->repo->transition($id, self::OPEN, 'accepted', $now, (int) $user['id'], $facility)) {
+                throw ApiError::conflict('Another provider has already responded to this request.');
+            }
+            $eventId = $this->repo->addEvent($id, (int) $user['id'], (string) $user['display_name'], $facility, 'accepted', $message, $now);
+            $this->messages->admission($r, 'accepted', $facility, $message, $eventId);
+        });
         $this->security->audit((int) $user['id'], 'admission_accepted', $id, $this->ip);
         return $this->providerView($user, $id);
     }
@@ -185,10 +196,13 @@ final class AdmissionService
             $this->security->audit((int) $user['id'], 'admission_passed', $id, $this->ip);
             return $this->providerView($user, $id);
         }
-        if (!$this->repo->transition($id, self::OPEN, 'declined', $now, (int) $user['id'], $facility)) {
-            throw ApiError::conflict('Another provider has already responded to this request.');
-        }
-        $this->repo->addEvent($id, (int) $user['id'], (string) $user['display_name'], $facility, 'declined', $message, $now);
+        MessageService::transaction(function () use ($user, $id, $r, $facility, $message, $now): void {
+            if (!$this->repo->transition($id, self::OPEN, 'declined', $now, (int) $user['id'], $facility)) {
+                throw ApiError::conflict('Another provider has already responded to this request.');
+            }
+            $eventId = $this->repo->addEvent($id, (int) $user['id'], (string) $user['display_name'], $facility, 'declined', $message, $now);
+            $this->messages->admission($r, 'declined', $facility, $message, $eventId);
+        });
         $this->security->audit((int) $user['id'], 'admission_declined', $id, $this->ip);
         return $this->providerView($user, $id);
     }
@@ -196,13 +210,16 @@ final class AdmissionService
     /** @param array<string,mixed> $user @param array<string,mixed> $in */
     public function moreInfo(array $user, string $id, array $in): array
     {
-        [, $facility] = $this->actionable($user, $id);
+        [$r, $facility] = $this->actionable($user, $id);
         $message = Validate::text($in, 'message', 'your question for the member', 1000);
         $now = self::nowMs();
-        if (!$this->repo->transition($id, self::OPEN, 'more_info', $now)) {
-            throw ApiError::conflict('Another provider has already responded to this request.');
-        }
-        $this->repo->addEvent($id, (int) $user['id'], (string) $user['display_name'], $facility, 'more_info', $message, $now);
+        MessageService::transaction(function () use ($user, $id, $r, $facility, $message, $now): void {
+            if (!$this->repo->transition($id, self::OPEN, 'more_info', $now)) {
+                throw ApiError::conflict('Another provider has already responded to this request.');
+            }
+            $eventId = $this->repo->addEvent($id, (int) $user['id'], (string) $user['display_name'], $facility, 'more_info', $message, $now);
+            $this->messages->admission($r, 'more_info', $facility, $message, $eventId);
+        });
         return $this->providerView($user, $id);
     }
 

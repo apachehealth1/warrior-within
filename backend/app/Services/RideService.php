@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace WarriorWithin\Services;
 
+use WarriorWithin\Repositories\Database;
+use WarriorWithin\Repositories\MessageRepository;
 use WarriorWithin\Repositories\RideRepository;
 use WarriorWithin\Repositories\SecurityRepository;
 use WarriorWithin\Support\ApiError;
@@ -17,11 +19,15 @@ final class RideService
         'Red Road Riders Transport' => '(480) 555-0789',
     ];
 
+    private readonly MessageService $messages;
+
     public function __construct(
         private readonly RideRepository $rides,
         private readonly SecurityRepository $security,
         private readonly string $ip,
+        ?MessageService $messages = null,
     ) {
+        $this->messages = $messages ?? new MessageService(new MessageRepository());
     }
 
     /** @param array<string,mixed> $user */
@@ -97,9 +103,16 @@ final class RideService
         if ($ride === null) {
             throw ApiError::notFound('That ride request no longer exists.');
         }
-        if (!$this->rides->decide($id, $status, (int) $user['id'], $fields, (int) floor(microtime(true) * 1000))) {
-            throw ApiError::conflict('This ride has already been answered.');
-        }
+        // The decision and the member's inbox message are saved together, or not at all.
+        MessageService::transaction(function () use ($id, $status, $user, $fields): void {
+            if (!$this->rides->decide($id, $status, (int) $user['id'], $fields, (int) floor(microtime(true) * 1000))) {
+                throw ApiError::conflict('This ride has already been answered.');
+            }
+            $decided = Database::one('SELECT * FROM rides WHERE id = :id', ['id' => $id]);
+            if ($decided !== null) {
+                $this->messages->ride($decided);
+            }
+        });
         $this->security->audit((int) $user['id'], 'ride_' . $status, $id, $this->ip);
         return self::present($this->rides->find($id) ?? []) + ['mine' => (int) $ride['owner_user_id'] === (int) $user['id']];
     }

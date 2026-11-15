@@ -12,6 +12,8 @@ use WarriorWithin\Repositories\SecurityRepository;
 use WarriorWithin\Repositories\UserRepository;
 use WarriorWithin\Services\AccountService;
 use WarriorWithin\Services\AdmissionService;
+use WarriorWithin\Services\MessageService;
+use WarriorWithin\Repositories\MessageRepository;
 use WarriorWithin\Services\AdminService;
 use WarriorWithin\Services\RateLimiter;
 use WarriorWithin\Services\RideService;
@@ -114,6 +116,13 @@ final class Api
             $method === 'POST' && (bool) preg_match('#^rides/(ride-[a-z0-9-]{6,40})/(accept|decline)$#', $route, $m) => $m[2] === 'accept'
                 ? $rides->accept($session->requireRole('provider', 'admin'), $m[1], $in)
                 : $rides->decline($session->requireRole('provider', 'admin'), $m[1], $in),
+
+            // --- Member messages (each member sees and updates only their own)
+            $method === 'GET' && $route === 'messages' => (new MessageService(new MessageRepository()))->list($session->requireUser()),
+            $method === 'POST' && (bool) preg_match('#^messages/(\d+)/read$#', $route, $m) => (function () use ($session, $m) {
+                (new MessageService(new MessageRepository()))->markRead($session->requireUser(), (int) $m[1]);
+                return ['read' => true];
+            })(),
 
             // --- Admission requests (routing and scope are enforced inside AdmissionService)
             $method === 'GET' && $route === 'admissions' => $admissions->overviewFor($session->requireUser()),
