@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Share2 } from "lucide-react";
 import { useState } from "react";
 import { Back, Screen } from "@/components/shell";
@@ -11,46 +11,6 @@ export const Route = createFileRoute("/medical")({ component: Medical });
 function Medical() {
   const data = useApp();
   const [editing, setEditing] = useState(false);
-  const [notice, setNotice] = useState("");
-
-  async function share() {
-    const text = [
-      `Medical information for ${data.profile.fullName}`,
-      "For emergency use. Share with medical staff.",
-      "",
-      "Medications:",
-      ...data.medications.map((item) => `- ${item.name} — ${item.instructions}`),
-      "",
-      "Allergies:",
-      ...data.allergies.map((item) => `- ${item.name}${item.reaction ? ` — ${item.reaction}` : ""}`),
-      "",
-      "Conditions:",
-      ...data.conditions.map((item) => `- ${item}`),
-      "",
-      "Emergency contacts:",
-      ...data.contacts.map((item) => `- ${item.role}: ${item.name} ${item.phone}`),
-      "",
-      `AHCCCS ID: ${data.ahcccsId}`,
-      `Blood type: ${data.bloodType}`,
-      `Notes: ${data.notes}`,
-    ].join("\n");
-
-    try {
-      if (navigator.share) {
-        await navigator.share({ title: "My Medical Information", text });
-        setNotice("Shared.");
-        return;
-      }
-    } catch {
-      /* user cancelled or share failed; fall through to copy */
-    }
-    try {
-      await navigator.clipboard.writeText(text);
-      setNotice("Copied. You can paste it into a message.");
-    } catch {
-      setNotice("Could not copy from this browser. Select the text and copy it.");
-    }
-  }
 
   return (
     <Screen>
@@ -187,11 +147,10 @@ function Medical() {
           </section>
         </div>
 
-        <button className="btn mx-auto mt-5 flex" type="button" onClick={() => void share()}>
+        <Link to="/medical-share" className="btn mx-auto mt-5 flex w-fit">
           <Share2 size={18} />
-          Share Info
-        </button>
-        {notice ? <p className="mt-2 text-center text-sm font-semibold text-ink">{notice}</p> : null}
+          Share My Info
+        </Link>
       </div>
     </Screen>
   );

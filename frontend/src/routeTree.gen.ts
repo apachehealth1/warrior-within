@@ -17,6 +17,7 @@ import { Route as CommunityRouteImport } from './routes/community'
 import { Route as ConsentRouteImport } from './routes/consent'
 import { Route as CrisisLinesRouteImport } from './routes/crisis-lines'
 import { Route as MedicalRouteImport } from './routes/medical'
+import { Route as MedicalShareRouteImport } from './routes/medical-share'
 import { Route as MessagesRouteImport } from './routes/messages'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as RegisterRouteImport } from './routes/register'
@@ -69,6 +70,11 @@ const CrisisLinesRoute = CrisisLinesRouteImport.update({
 const MedicalRoute = MedicalRouteImport.update({
   id: '/medical',
   path: '/medical',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MedicalShareRoute = MedicalShareRouteImport.update({
+  id: '/medical-share',
+  path: '/medical-share',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MessagesRoute = MessagesRouteImport.update({
@@ -146,6 +152,7 @@ export interface FileRoutesByFullPath {
   '/consent': typeof ConsentRoute
   '/crisis-lines': typeof CrisisLinesRoute
   '/medical': typeof MedicalRoute
+  '/medical-share': typeof MedicalShareRoute
   '/messages': typeof MessagesRoute
   '/profile': typeof ProfileRouteWithChildren
   '/register': typeof RegisterRoute
@@ -169,6 +176,7 @@ export interface FileRoutesByTo {
   '/consent': typeof ConsentRoute
   '/crisis-lines': typeof CrisisLinesRoute
   '/medical': typeof MedicalRoute
+  '/medical-share': typeof MedicalShareRoute
   '/messages': typeof MessagesRoute
   '/profile': typeof ProfileRouteWithChildren
   '/register': typeof RegisterRoute
@@ -193,6 +201,7 @@ export interface FileRoutesById {
   '/consent': typeof ConsentRoute
   '/crisis-lines': typeof CrisisLinesRoute
   '/medical': typeof MedicalRoute
+  '/medical-share': typeof MedicalShareRoute
   '/messages': typeof MessagesRoute
   '/profile': typeof ProfileRouteWithChildren
   '/register': typeof RegisterRoute
@@ -218,6 +227,7 @@ export interface FileRouteTypes {
     | '/consent'
     | '/crisis-lines'
     | '/medical'
+    | '/medical-share'
     | '/messages'
     | '/profile'
     | '/register'
@@ -241,6 +251,7 @@ export interface FileRouteTypes {
     | '/consent'
     | '/crisis-lines'
     | '/medical'
+    | '/medical-share'
     | '/messages'
     | '/profile'
     | '/register'
@@ -264,6 +275,7 @@ export interface FileRouteTypes {
     | '/consent'
     | '/crisis-lines'
     | '/medical'
+    | '/medical-share'
     | '/messages'
     | '/profile'
     | '/register'
@@ -288,6 +300,7 @@ export interface RootRouteChildren {
   ConsentRoute: typeof ConsentRoute
   CrisisLinesRoute: typeof CrisisLinesRoute
   MedicalRoute: typeof MedicalRoute
+  MedicalShareRoute: typeof MedicalShareRoute
   MessagesRoute: typeof MessagesRoute
   ProfileRoute: typeof ProfileRouteWithChildren
   RegisterRoute: typeof RegisterRoute
@@ -358,6 +371,13 @@ declare module '@tanstack/react-router' {
       path: '/medical'
       fullPath: '/medical'
       preLoaderRoute: typeof MedicalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/medical-share': {
+      id: '/medical-share'
+      path: '/medical-share'
+      fullPath: '/medical-share'
+      preLoaderRoute: typeof MedicalShareRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/messages': {
@@ -474,6 +494,7 @@ const rootRouteChildren: RootRouteChildren = {
   ConsentRoute: ConsentRoute,
   CrisisLinesRoute: CrisisLinesRoute,
   MedicalRoute: MedicalRoute,
+  MedicalShareRoute: MedicalShareRoute,
   MessagesRoute: MessagesRoute,
   ProfileRoute: ProfileRouteWithChildren,
   RegisterRoute: RegisterRoute,
