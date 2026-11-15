@@ -16,7 +16,7 @@ small group of invited testers. **All data is fictional.** It must not be used f
 ## Key documents
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the pieces fit together
 - [docs/DATA.md](docs/DATA.md): what stays on each device vs. what is shared, and the fictional-data rules
-- [docs/DEPLOY-NAMECHEAP.md](docs/DEPLOY-NAMECHEAP.md): putting the app on demo.warriorwith.in
+- [docs/DEPLOY-NAMECHEAP.md](docs/DEPLOY-NAMECHEAP.md): putting the app on help.warriorwith.in
 - [docs/BACKUP-AND-ROLLBACK.md](docs/BACKUP-AND-ROLLBACK.md): keeping data safe across updates
 - [docs/AZURE-MIGRATION.md](docs/AZURE-MIGRATION.md): moving to Microsoft Azure later
 - [docs/SECURITY.md](docs/SECURITY.md): how accounts and data are protected

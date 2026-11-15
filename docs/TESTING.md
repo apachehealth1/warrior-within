@@ -1,5 +1,17 @@
 # Testing record
 
+## Release 1.0.1: November 14, 2026 (packaging for help.warriorwith.in)
+Same app code as 1.0.0; only the package's website folder name, the settings template's `app_url`
+and the documentation changed. Re-verified **locally** with the website folder named
+`help.warriorwith.in` and the site served as `https://help.warriorwith.in`. Not yet tested on Namecheap.
+
+| Check | Result |
+|---|---|
+| Package contents | All required files present; no settings, data, tests or source maps; no remaining `demo.warriorwith.in` references; `app_url` template is `https://help.warriorwith.in` |
+| App unchanged | All 30 app files byte-identical to the tested 1.0.0 package |
+| Backend API tests (fresh install from the 1.0.1 ZIP) | **79 / 79 passed** |
+| Browser end-to-end, three people | **41 / 41 passed** (invitation links use `https://help.warriorwith.in/#/register?code=…`) |
+
 ## Release 1.0.0: November 14, 2026
 
 ### Where it was tested

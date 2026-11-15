@@ -16,7 +16,7 @@ return [
     'db_pass' => 'PASTE-THE-DATABASE-PASSWORD-HERE',
 
     // The demo's web address, exactly as people will type it (https, no trailing slash).
-    'app_url' => 'https://demo.warriorwith.in',
+    'app_url' => 'https://help.warriorwith.in',
 
     // A long secret phrase YOU choose (at least 20 characters). It is needed once, to create the
     // first administrator account on the setup screen. After an admin exists, setup is locked.

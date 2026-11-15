@@ -17,6 +17,6 @@ const fromEnv = import.meta.env.VITE_DATA_SOURCE as DataSource | undefined;
 
 export const appConfig = {
   dataSource: fromEnv ?? (import.meta.env.MODE === "claude-preview" ? "claude-preview" : "this-device"),
-  /** Where the PHP API lives, relative to the website (e.g. https://demo.warriorwith.in/api). */
+  /** Where the PHP API lives, relative to the website (e.g. https://help.warriorwith.in/api). */
   apiBaseUrl: (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "./api",
 } satisfies { dataSource: DataSource; apiBaseUrl: string };

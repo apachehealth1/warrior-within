@@ -1,6 +1,6 @@
 # Architecture
 
-_Last updated: November 14, 2026 (release 1.0.0: PHP backend and invite-only accounts)._
+_Last updated: November 14, 2026 (release 1.0.1: deployed at help.warriorwith.in)._
 
 ## The big picture
 
@@ -22,7 +22,7 @@ _Last updated: November 14, 2026 (release 1.0.0: PHP backend and invite-only acc
  └──────────────────────────────────┬───────────────────────────────────────────┘
                                     │ JSON over HTTPS:  /api/?r=<route>
  ┌──────────────────────────────────▼───────────────────────────────────────────┐
- │  demo.warriorwith.in/api/index.php  (tiny entry file; finds warrior-private)  │
+ │  help.warriorwith.in/api/index.php  (tiny entry file; finds warrior-private)  │
  │  warrior-private/app/                                                        │
  │     Http/Api.php      routes, JSON in/out, CSRF + origin checks, headers      │
  │     Services/         rules: accounts, invitations, admin, rides, limits      │
@@ -66,9 +66,9 @@ The server enforces these; the app only hides what a role can't use.
 
 ## Deployment layout (Namecheap home folder)
 ```
-~/public_html/            your main site (untouched)
-~/demo.warriorwith.in/    subdomain web folder: index.html, assets/, media/, .htaccess, api/
-~/warrior-private/        app/, database/migrations/, VERSION, config.php, sessions/, logs/
+/home/warrkxwp/public_html/            main site (untouched)
+/home/warrkxwp/help.warriorwith.in/    subdomain web folder: index.html, assets/, media/, .htaccess, api/
+/home/warrkxwp/warrior-private/        app/, database/migrations/, VERSION, config.php, sessions/, logs/
 ```
 
 ## History

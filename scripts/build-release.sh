@@ -1,20 +1,22 @@
 #!/usr/bin/env bash
 # Builds the Namecheap release folder (and ZIP) from this project.
 # Usage: scripts/build-release.sh [output-dir]
-# Output: <output-dir>/warrior-within-namecheap-<version>/{demo.warriorwith.in, warrior-private, START-HERE.txt}
+# Output: <output-dir>/warrior-within-namecheap-<version>.zip containing {help.warriorwith.in, warrior-private, START-HERE.txt}
+# The website folder must be named exactly like the subdomain's document root folder in cPanel.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 VERSION="$(cat "$ROOT/backend/VERSION")"
 OUT="${1:-$ROOT/release}"
+SITE_DIR="help.warriorwith.in"   # = the subdomain's document root: /home/<cpanel-user>/help.warriorwith.in
 NAME="warrior-within-namecheap-$VERSION"
 DEST="$OUT/$NAME"
 rm -rf "$DEST" && mkdir -p "$DEST"
 
 # 1. Website files: the React app built for the PHP backend, plus the API entry file and web rules.
-( cd "$ROOT/frontend" && VITE_DATA_SOURCE=php-api VITE_APP_VERSION="$VERSION" npx vite build --outDir "$DEST/demo.warriorwith.in" --emptyOutDir >/dev/null )
-cp "$ROOT/backend/public/.htaccess" "$DEST/demo.warriorwith.in/.htaccess"
-mkdir -p "$DEST/demo.warriorwith.in/api"
-cp "$ROOT/backend/public/api/index.php" "$ROOT/backend/public/api/.htaccess" "$DEST/demo.warriorwith.in/api/"
+( cd "$ROOT/frontend" && VITE_DATA_SOURCE=php-api VITE_APP_VERSION="$VERSION" npx vite build --outDir "$DEST/$SITE_DIR" --emptyOutDir >/dev/null )
+cp "$ROOT/backend/public/.htaccess" "$DEST/$SITE_DIR/.htaccess"
+mkdir -p "$DEST/$SITE_DIR/api"
+cp "$ROOT/backend/public/api/index.php" "$ROOT/backend/public/api/.htaccess" "$DEST/$SITE_DIR/api/"
 
 # 2. Private folder: code, database changes, version, settings TEMPLATE (never a real config.php).
 mkdir -p "$DEST/warrior-private"

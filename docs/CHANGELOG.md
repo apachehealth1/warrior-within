@@ -1,5 +1,10 @@
 # Changelog
 
+## November 14, 2026: Release 1.0.1, packaged for help.warriorwith.in
+- Website folder in the ZIP renamed to `help.warriorwith.in` (the existing subdomain's document root `/home/warrkxwp/help.warriorwith.in`); settings template `app_url` is `https://help.warriorwith.in`.
+- Deployment guide rewritten for the existing subdomain (HTTPS already working); new first step checks the folder's existing contents.
+- No changes to the app's screens, features, security or database design.
+
 ## November 14, 2026: Release 1.0.0, PHP backend and invite-only accounts
 - PHP 8.1+ backend with MySQL, in layers (endpoints → rules → database access → sign-in). No add-on packages needed.
 - Invite-only accounts: administrator setup screen (one-time), invitations (member or provider), registration with a fictional persona and fictional-data agreement, sign in/out, change password, My Account.
