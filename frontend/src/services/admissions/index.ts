@@ -11,12 +11,15 @@ import { accountsEnabled, onUserChange, useAuthStore } from "@/services/auth";
 import { appConfig } from "@/services/config";
 import { phpAdmissions } from "./backends/php-api";
 import { claudeStore, deviceStore, openDemoAdmissions } from "./backends/open-demo";
+import { addDemoMessage, ADMISSION_TITLE } from "@/services/messages";
 import type { AdmissionBackend, AdmissionEvent, AdmissionRequest, NewAdmission, ProviderAction, ProviderProfile } from "./types";
 
 export * from "./types";
 export * from "./facilities";
 
 type State = {
+  /** The request a message asked to open (highlighted on My Admission Requests). */
+  focusId: string | null;
   ready: boolean;
   profile: ProviderProfile | null;
   mine: AdmissionRequest[];
@@ -37,6 +40,7 @@ function readSeen(): string[] {
 }
 
 export const useAdmissions = create<State>(() => ({
+  focusId: null,
   ready: false,
   profile: null,
   mine: [],
@@ -124,10 +128,42 @@ export async function submitAdmission(input: NewAdmission) {
   return result;
 }
 
-export const providerAct = (id: string, action: ProviderAction, message = "") => run(() => backend!.act(id, action, message));
+export async function providerAct(id: string, action: ProviderAction, message = "") {
+  const result = await run(() => backend!.act(id, action, message));
+  // With accounts the server writes the member's inbox message itself, inside the same step.
+  if (!accountsEnabled && result.data) {
+    const event = result.data.events[result.data.events.length - 1];
+    const text = event ? admissionMessage(result.data, event) : null;
+    if (text) void addDemoMessage({ category: "admission", title: ADMISSION_TITLE, body: text.body, statusLabel: text.status, linkType: "admission", linkId: result.data.id }, `admission:${result.data.id}:event:${event!.id}`);
+  }
+  return result;
+}
+
+/** Same wording as backend/app/Services/MessageService.php. */
+export function admissionMessage(req: AdmissionRequest, event: AdmissionEvent): { status: string; body: string } | null {
+  const short = req.serviceLabel.split(" (")[0];
+  const who = (event.by.includes(" · ") ? event.by.split(" · ").pop() : event.by) || "The Warrior Within team";
+  const quote = event.message.trim() ? `\n\nResponse from ${who}: “${event.message.trim()}”` : "";
+  switch (event.type) {
+    case "review_started":
+      return { status: "Under Review", body: `${who} has started reviewing your ${short} admission request.\n\nStatus: Under Review. You'll get another message when they respond.` };
+    case "more_info":
+      return { status: "More Information Requested", body: `${who} needs more information about your ${short} admission request.${quote}\n\nStatus: More Information Requested.\nNext step: open your admission request and send your reply.` };
+    case "accepted":
+      return {
+        status: "Referral Accepted",
+        body: `Your ${short} admission referral has been accepted for review and follow-up by ${who}.${quote}\n\nStatus: Referral Accepted. This is not an admission or a guaranteed place.\nNext step: ${who} will contact you to schedule an intake appointment. Admission depends on that intake and on availability.\n\nOpen your admission request to see the provider's response and next steps.`,
+      };
+    case "declined":
+      return { status: "Declined", body: `${who} is not able to accept your ${short} admission request.${quote}\n\nStatus: Declined.\nNext steps: you can request another provider, or choose “Help me find a provider” so the request goes to every provider offering this service.` };
+    default:
+      return null;
+  }
+}
 export const replyToProvider = (id: string, message: string) => run(() => backend!.act(id, "reply", message));
 export const resetAdmissions = () => run(() => backend!.reset());
 export const clearJustSubmitted = () => useAdmissions.setState({ justSubmittedId: null });
+export const focusAdmission = (id: string | null) => useAdmissions.setState({ focusId: id });
 
 // ---------- member notifications ----------
 

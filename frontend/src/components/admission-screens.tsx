@@ -15,6 +15,7 @@ import {
   SERVICES,
   clearJustSubmitted,
   eventKey,
+  focusAdmission,
   markSeen,
   memberStatus,
   providerAct,
@@ -81,15 +82,19 @@ function ModeNote() {
 
 // ---------------- Member: My Admission Requests ----------------
 
-function MemberRequest({ req }: { req: AdmissionRequest }) {
+function MemberRequest({ req, focused = false }: { req: AdmissionRequest; focused?: boolean }) {
   const [reply, setReply] = useState("");
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
-  const [showHistory, setShowHistory] = useState(false);
+  const [showHistory, setShowHistory] = useState(focused);
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (focused) ref.current?.scrollIntoView({ block: "start" });
+  }, [focused]);
   const status = memberStatus(req);
   const lastProvider = [...req.events].reverse().find((e) => ["more_info", "accepted", "declined"].includes(e.type));
   return (
-    <article className="card px-4 py-4 text-sm text-ink" data-admission={req.id}>
+    <article ref={ref} className={`card px-4 py-4 text-sm text-ink ${focused ? "ring-2 ring-teal" : ""}`} data-admission={req.id} data-focused={focused ? "true" : undefined}>
       <div className="flex items-start justify-between gap-2">
         <div>
           <p className="font-display text-lg leading-tight font-semibold">{req.serviceLabel}</p>
@@ -140,11 +145,15 @@ export function MyAdmissionsScreen() {
   const mine = useAdmissions((s) => s.mine);
   const ready = useAdmissions((s) => s.ready);
   const justSubmittedId = useAdmissions((s) => s.justSubmittedId);
+  const focusId = useAdmissions((s) => s.focusId);
   const justSubmitted = mine.find((r) => r.id === justSubmittedId);
 
   useEffect(() => {
     startAdmissions();
-    return () => clearJustSubmitted();
+    return () => {
+      clearJustSubmitted();
+      focusAdmission(null);
+    };
   }, []);
 
   // Opening this screen counts as seeing the updates already there. An update that arrives
@@ -179,7 +188,7 @@ export function MyAdmissionsScreen() {
         ) : (
           <div className="mt-4 flex flex-col gap-3">
             {mine.map((req) => (
-              <MemberRequest key={req.id} req={req} />
+              <MemberRequest key={req.id} req={req} focused={req.id === focusId} />
             ))}
           </div>
         )}
@@ -240,11 +249,6 @@ function ProviderDetail({ req, onBack }: { req: AdmissionRequest; onBack: () => 
   const open = ["submitted", "under_review", "more_info"].includes(req.status) && !req.passedByMe;
   const network = req.routing === "network";
 
-  useEffect(() => {
-    // Opening a new request moves it to Under Review (recorded once).
-    if (req.status === "submitted" && !req.passedByMe) void providerAct(req.id, "review");
-  }, [req.id, req.status, req.passedByMe]);
-
   const act = async (action: ProviderAction, success: string) => {
     setBusy(true);
     setProblem(null);
@@ -282,6 +286,11 @@ function ProviderDetail({ req, onBack }: { req: AdmissionRequest; onBack: () => 
       {req.passedByMe ? <p className="mt-3 text-center text-sm font-semibold text-ink">You passed on this request. It stays open for other providers.</p> : null}
       {open ? (
         <article className="card mt-3 flex flex-col gap-2 px-3 py-3 text-sm text-ink">
+          {req.status === "submitted" ? (
+            <button className="btn ghost slim w-full" type="button" disabled={busy} onClick={() => void act("review", "Marked Under Review. The member has been notified.")}>
+              Mark Under Review
+            </button>
+          ) : null}
           <label className="font-bold" htmlFor="provider-response">
             Response or Explanation
           </label>

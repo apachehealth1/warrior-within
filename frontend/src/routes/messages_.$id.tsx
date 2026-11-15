@@ -1,8 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Back, Screen } from "@/components/shell";
 import { THREADS } from "@/lib/content";
 import { useApp } from "@/lib/store";
+import { focusAdmission } from "@/services/admissions";
+import { markMessageRead, messageTime, startMessages, useMessages } from "@/services/messages";
 
 export const Route = createFileRoute("/messages_/$id")({ component: Thread });
 
@@ -11,6 +13,63 @@ const NO_REPLIES: never[] = [];
 
 function Thread() {
   const { id } = Route.useParams();
+  return id.startsWith("ww-") ? <UpdateMessage id={id.slice(3)} /> : <Conversation id={id} />;
+}
+
+/** An automatic "Warrior Within — … Update" message, shown in the conversation layout. */
+function UpdateMessage({ id }: { id: string }) {
+  const items = useMessages((s) => s.items);
+  const ready = useMessages((s) => s.ready);
+  const message = items.find((m) => String(m.id) === id);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    startMessages();
+  }, []);
+  useEffect(() => {
+    if (message && !message.read) void markMessageRead(message.id);
+  }, [message]);
+
+  if (!message) {
+    return (
+      <Screen>
+        <div className="px-5 pt-6">
+          <Back to="/messages" label="Messages" />
+          <p className="mt-6 text-ink">{ready ? "That message is not here." : "Loading…"}</p>
+        </div>
+      </Screen>
+    );
+  }
+  const admission = message.linkType === "admission";
+  return (
+    <Screen>
+      <div className="flex min-h-full flex-col px-4 pt-5">
+        <Back to="/messages" label="Messages" />
+        <h1 className="mt-3 font-display text-3xl font-semibold text-ink">{message.title}</h1>
+        <p className="text-sm text-muted">
+          Warrior Within · {messageTime(message.createdAt)}
+        </p>
+        <div className="card mt-4 px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap text-ink" data-message-body>
+          {message.body}
+        </div>
+        <div className="mt-auto pt-6">
+          <button
+            className="btn w-full"
+            type="button"
+            onClick={() => {
+              if (admission) focusAdmission(message.linkId);
+              void navigate({ to: "/tools/$page", params: { page: admission ? "admission-status" : "ride-status" } });
+            }}
+          >
+            {admission ? "Open My Admission Request" : "Open My Ride Status"}
+          </button>
+        </div>
+      </div>
+    </Screen>
+  );
+}
+
+function Conversation({ id }: { id: string }) {
   const thread = THREADS.find((item) => item.id === id);
   const replies = useApp((s) => s.replies[id]) ?? NO_REPLIES;
   const sendReply = useApp((s) => s.sendReply);

@@ -310,3 +310,25 @@ button:disabled {
   letter-spacing: 0.02em;
   box-shadow: 0 6px 16px rgba(22, 48, 68, 0.08);
 }
+
+/* Unread count on the Messages tab (added; no existing styles changed) */
+.nav-icon {
+  position: relative;
+  display: inline-flex;
+}
+.nav-badge {
+  position: absolute;
+  top: -0.35rem;
+  right: -0.6rem;
+  min-width: 1.05rem;
+  height: 1.05rem;
+  padding: 0 0.25rem;
+  border-radius: 999px;
+  background: #c44747;
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 1.05rem;
+  text-align: center;
+  box-shadow: 0 0 0 2px var(--color-panel, white);
+}

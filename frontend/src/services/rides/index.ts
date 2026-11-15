@@ -16,6 +16,7 @@ import { claudeBackend, type ClaudeDb } from "./backends/claude-preview";
 import { phpBackend } from "./backends/php-api";
 import { localBackend } from "./backends/this-device";
 import { accountsEnabled, onUserChange, useAuthStore } from "@/services/auth";
+import { addDemoMessage, RIDE_TITLE } from "@/services/messages";
 import type { Mode, RideBackend, SharedRide } from "./types";
 
 export type { Mode, RideStatus, SharedRide } from "./types";
@@ -190,8 +191,31 @@ export async function submitRide(form: RideRequest): Promise<{ id?: string; erro
   return { id };
 }
 
+/** Open demo only (the server does this itself with accounts): the member's inbox message. Same wording as MessageService.php. */
+function demoRideMessage(ride: SharedRide | undefined, patch: Partial<SharedRide>) {
+  if (accountsEnabled || !ride) return;
+  const r = { ...ride, ...patch };
+  const when = `${r.date} at ${r.time}`;
+  const body =
+    r.status === "accepted"
+      ? `Your transportation request has been accepted by ${r.company}. Your ride is confirmed for ${when}.\n\nStatus: Confirmed\nDriver: ${r.driver || "to be assigned"}\n${r.vehicle ? `Vehicle: ${r.vehicle}\n` : ""}${r.pickupWindow ? `Pickup: ${r.pickupWindow}\n` : ""}From: ${r.pickup}\nTo: ${r.dropoff}\n${r.companyPhone ? `Company phone: ${r.companyPhone}\n` : ""}\nOpen My Ride Status for details.`
+      : `${r.company ?? "The transportation provider"} could not take your ride on ${when}.\n\nStatus: Declined${r.declineReason ? `\nReason: ${r.declineReason}` : ""}\n\nNext steps: request another ride, or try a different time. Open My Ride Status for details.`;
+  void addDemoMessage(
+    { category: "transportation", title: RIDE_TITLE, body, statusLabel: r.status === "accepted" ? "Confirmed" : "Declined", linkType: "ride", linkId: r.id },
+    `ride:${r.id}:${r.status}`,
+  );
+}
+
 /** Provider accepts, with fictional company and driver details. */
-export function acceptRide(id: string, company: (typeof DEMO_COMPANIES)[number], driver: string, vehicle: string, pickupWindow: string) {
+export async function acceptRide(id: string, company: (typeof DEMO_COMPANIES)[number], driver: string, vehicle: string, pickupWindow: string) {
+  const ride = useRides.getState().rides.find((r) => r.id === id);
+  const patch = { status: "accepted" as const, company: company.name, companyPhone: company.phone, driver, vehicle, pickupWindow };
+  const error = await acceptRideOnly(id, company, driver, vehicle, pickupWindow);
+  if (!error) demoRideMessage(ride, patch);
+  return error;
+}
+
+function acceptRideOnly(id: string, company: (typeof DEMO_COMPANIES)[number], driver: string, vehicle: string, pickupWindow: string) {
   return run(() =>
     backend!.update(id, {
       status: "accepted",
@@ -205,7 +229,14 @@ export function acceptRide(id: string, company: (typeof DEMO_COMPANIES)[number],
   );
 }
 
-export function declineRide(id: string, company: (typeof DEMO_COMPANIES)[number], reason: string) {
+export async function declineRide(id: string, company: (typeof DEMO_COMPANIES)[number], reason: string) {
+  const ride = useRides.getState().rides.find((r) => r.id === id);
+  const error = await declineRideOnly(id, company, reason);
+  if (!error) demoRideMessage(ride, { status: "declined", company: company.name, companyPhone: company.phone, declineReason: reason });
+  return error;
+}
+
+function declineRideOnly(id: string, company: (typeof DEMO_COMPANIES)[number], reason: string) {
   return run(() =>
     backend!.update(id, {
       status: "declined",

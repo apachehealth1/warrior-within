@@ -1,9 +1,22 @@
 import { Link, useCanGoBack, useNavigate, useRouter, useRouterState, type LinkProps } from "@tanstack/react-router";
 import { ChevronLeft, Home, MessageCircle, Star, User, Users } from "lucide-react";
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { RideBanner } from "@/components/ride-screens";
 import { AdmissionBanner } from "@/components/admission-screens";
 import { accountsEnabled, hasRole, useAuth } from "@/services/auth";
+import { THREADS } from "@/lib/content";
+import { useApp } from "@/lib/store";
+import { startMessages, useMessages } from "@/services/messages";
+
+/** Unread messages: automatic updates plus unread sample conversations (same as the inbox dots). */
+function useUnreadCount() {
+  const updates = useMessages((s) => s.items);
+  const read = useApp((s) => s.read);
+  useEffect(() => {
+    startMessages();
+  }, []);
+  return updates.filter((m) => !m.read).length + THREADS.filter((t) => t.unread && !read[t.id]).length;
+}
 
 const TABS = [
   { to: "/", label: "Home", icon: Home, match: (p: string) => p === "/" },
@@ -62,6 +75,7 @@ function TopBar() {
 
 function BottomNav() {
   const path = useRouterState({ select: (s) => s.location.pathname });
+  const unread = useUnreadCount();
   return (
     <nav className="nav" aria-label="Primary">
       {TABS.map((tab) => {
@@ -69,7 +83,14 @@ function BottomNav() {
         const active = tab.match(path);
         return (
           <Link key={tab.to} to={tab.to} data-active={active ? "true" : "false"}>
-            <Icon size={22} strokeWidth={active ? 2.4 : 1.8} />
+            <span className="nav-icon">
+              <Icon size={22} strokeWidth={active ? 2.4 : 1.8} />
+              {tab.to === "/messages" && unread > 0 ? (
+                <span className="nav-badge" aria-label={`${unread} unread`} data-unread={unread}>
+                  {unread > 9 ? "9+" : unread}
+                </span>
+              ) : null}
+            </span>
             {tab.label}
           </Link>
         );
