@@ -2,6 +2,7 @@ import { Link, useCanGoBack, useNavigate, useRouter, useRouterState, type LinkPr
 import { ChevronLeft, Home, MessageCircle, Star, User, Users } from "lucide-react";
 import type { ReactNode } from "react";
 import { RideBanner } from "@/components/ride-screens";
+import { AdmissionBanner } from "@/components/admission-screens";
 import { accountsEnabled, hasRole, useAuth } from "@/services/auth";
 
 const TABS = [
@@ -17,6 +18,7 @@ export function Screen({ children, nav = true }: { children: ReactNode; nav?: bo
       <div className="phone">
         <TopBar />
         <RideBanner />
+        <AdmissionBanner />
         <div className={nav ? "scroll with-nav" : "scroll"}>{children}</div>
         {nav ? <BottomNav /> : null}
       </div>

@@ -23,6 +23,8 @@ import { PERSONAS, personaById } from "@/services/auth/personas";
 import { applyPersonaOnDevice } from "@/services/device-data";
 import * as admin from "@/services/admin";
 import { resetDemo, startRides } from "@/services/rides";
+import { AdminAdmissions, ProviderRouting } from "@/components/admission-screens";
+import type { AdmissionRequest } from "@/services/admissions";
 
 const MIN_PASSWORD = 12;
 
@@ -461,6 +463,8 @@ export function AdminScreen() {
   const me = auth.user!;
   const [users, setUsers] = useState<admin.AdminUser[]>([]);
   const [invites, setInvites] = useState<admin.Invite[]>([]);
+  const [admissions, setAdmissions] = useState<AdmissionRequest[]>([]);
+  const [confirmAdmReset, setConfirmAdmReset] = useState(false);
   const [inviteRole, setInviteRole] = useState<"patient" | "provider">("patient");
   const [inviteNote, setInviteNote] = useState("");
   const [inviteDays, setInviteDays] = useState("14");
@@ -471,9 +475,10 @@ export function AdminScreen() {
   const { busy, problem, submit } = useSubmit();
 
   const reload = useCallback(async () => {
-    const [u, i] = await Promise.all([admin.listUsers(), admin.listInvites()]);
+    const [u, i, a] = await Promise.all([admin.listUsers(), admin.listInvites(), admin.listAdmissions()]);
     setUsers(u);
     setInvites(i);
+    setAdmissions(a);
   }, []);
 
   useEffect(() => {
@@ -603,6 +608,14 @@ export function AdminScreen() {
                       <option value="admin">Administrator</option>
                     </select>
                   </label>
+                  {user.role === "provider" || user.role === "admin" ? (
+                    <ProviderRouting
+                      key={`${user.id}-${user.providerProfile?.facilityId ?? ""}-${(user.providerProfile?.categories ?? []).join()}`}
+                      user={user}
+                      busy={busy}
+                      onSave={(facilityId, categories) => act(() => admin.setProviderProfile(user.id, facilityId, categories), `Routing saved for ${user.displayName}.`)}
+                    />
+                  ) : null}
                   {self ? null : (
                     <div className="mt-2 grid grid-cols-2 gap-2">
                       <button
@@ -636,11 +649,15 @@ export function AdminScreen() {
           </ul>
         </Section>
 
+        <Section title="Admission Requests">
+          <AdminAdmissions requests={admissions} />
+        </Section>
+
         <Section title="Demo Data">
           <button className="btn" type="button" disabled={busy} onClick={() => act(() => admin.downloadExport(), "Export downloaded.")}>
             Download Data Export
           </button>
-          <p className="text-xs text-muted">A file with accounts, invitations and rides (no passwords or invitation codes), for backups or a future move to Azure.</p>
+          <p className="text-xs text-muted">A file with accounts, invitations, rides and admission requests (no passwords or invitation codes), for backups or a future move to Azure.</p>
           {confirmReset ? (
             <div className="grid grid-cols-2 gap-2">
               <button
@@ -664,6 +681,27 @@ export function AdminScreen() {
           ) : (
             <button className="btn ghost slim" type="button" onClick={() => setConfirmReset(true)}>
               Reset Demo Rides
+            </button>
+          )}
+          {confirmAdmReset ? (
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                className="btn alert slim"
+                type="button"
+                onClick={() => {
+                  setConfirmAdmReset(false);
+                  act(() => admin.resetAdmissionRequests(), "All demo admission requests cleared.");
+                }}
+              >
+                Yes, clear admissions
+              </button>
+              <button className="btn ghost slim" type="button" onClick={() => setConfirmAdmReset(false)}>
+                Cancel
+              </button>
+            </div>
+          ) : (
+            <button className="btn ghost slim" type="button" onClick={() => setConfirmAdmReset(true)}>
+              Reset Demo Admission Requests
             </button>
           )}
         </Section>

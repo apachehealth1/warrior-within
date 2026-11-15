@@ -51,6 +51,10 @@ export type Admission = {
   tribal: string;
   reason: string;
   status: "idle" | "draft" | "pending" | "accepted" | "denied" | "more";
+  /** Set by the screen the member came from (1.1.0): which service and which provider (null = help me find one). */
+  serviceType?: "bhrf" | "residential" | "iop" | "outpatient" | "counseling";
+  facilityId?: string | null;
+  preferredStart?: string;
 };
 export type PeerPost = { id: string; text: string; ago: string };
 export type Reply = { id: string; mine: boolean; text: string };

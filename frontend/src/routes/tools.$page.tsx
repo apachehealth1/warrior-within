@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import {
   AdmissionForm,
-  AdmissionReview,
   CaseScreen,
   CommunityRecoveryScreen,
   CounselingScreen,
@@ -33,6 +32,7 @@ import {
 } from "@/components/more-screens";
 import { Screen } from "@/components/shell";
 import { AccessDenied } from "@/components/account-screens";
+import { AdmissionDashboard, MyAdmissionsScreen } from "@/components/admission-screens";
 import { hasRole, useAuth } from "@/services/auth";
 import { RideStatusScreen, TransportationScreen } from "@/components/ride-screens";
 
@@ -58,7 +58,8 @@ const PAGES = {
   "recovery-housing": RecoveryHousingScreen,
   reviews: ReviewsScreen,
   admission: AdmissionForm,
-  "admission-review": AdmissionReview,
+  "admission-review": AdmissionDashboard,
+  "admission-status": MyAdmissionsScreen,
   rate: RateScreen,
   legal: LegalScreen,
   provider: ProviderScreen,

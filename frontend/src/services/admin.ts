@@ -1,6 +1,7 @@
 /** Administrator tools (invitations, accounts, roles, password resets, export). Admin accounts only. */
 import { apiDownload, apiGet, apiPost } from "@/services/api/client";
 import type { Role } from "@/services/auth";
+import type { AdmissionRequest, ProviderProfile } from "@/services/admissions";
 
 export type AdminUser = {
   id: number;
@@ -12,6 +13,7 @@ export type AdminUser = {
   mustChangePassword: boolean;
   createdAt: string;
   lastLoginAt: string | null;
+  providerProfile: ProviderProfile | null;
 };
 
 export type Invite = {
@@ -34,6 +36,11 @@ export const revokeInvite = (id: number) => apiPost<{ revoked: boolean }>(`admin
 export const setRole = (id: number, role: Role) => apiPost(`admin/users/${id}/role`, { role });
 export const setStatus = (id: number, status: "active" | "disabled") => apiPost(`admin/users/${id}/status`, { status });
 export const resetPassword = (id: number) => apiPost<{ temporaryPassword: string; expiresAt: string }>(`admin/users/${id}/reset-password`);
+
+export const setProviderProfile = (id: number, facilityId: string | null, categories: string[]) =>
+  apiPost(`admin/users/${id}/provider-profile`, { facilityId, categories });
+export const listAdmissions = () => apiGet<AdmissionRequest[]>("admin/admissions");
+export const resetAdmissionRequests = () => apiPost("admin/admissions/reset");
 
 /** Saves the export file to the admin's computer. */
 export async function downloadExport() {

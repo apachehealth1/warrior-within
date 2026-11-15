@@ -5,9 +5,10 @@ import { useEffect, useState } from "react";
 import { Mark } from "@/components/brand";
 import { openPhoneLink } from "@/lib/call";
 import { Screen } from "@/components/shell";
-import { useApp, type Admission, type RideRequest } from "@/lib/store";
+import { useApp, type RideRequest } from "@/lib/store";
 import { ratingLabel, REVIEWS, stars } from "@/lib/reviews";
 import { accountsEnabled, hasRole, useAuth } from "@/services/auth";
+import { facilitiesFor, facilityIdFromText, facilityName, newClientKey, SERVICES, startAdmissions, submitAdmission, type ServiceType } from "@/services/admissions";
 import { acceptRide, DEMO_COMPANIES, declineRide, rideWindow, selectRide, startRides, submitRide, useRides } from "@/services/rides";
 
 export function Head({ title, sub }: { title: string; sub?: string }) {
@@ -23,7 +24,7 @@ export function Head({ title, sub }: { title: string; sub?: string }) {
   );
 }
 
-function Programs({ title, intro, items, admit = false, plain = false, reviews = false }: { title: string; intro: string; items: { name: string; lines: string[]; page?: string; review?: string }[]; admit?: boolean; plain?: boolean; reviews?: boolean }) {
+function Programs({ title, intro, items, admit = false, plain = false, reviews = false, service }: { title: string; intro: string; items: { name: string; lines: string[]; page?: string; review?: string }[]; admit?: boolean; plain?: boolean; reviews?: boolean; service?: ServiceType }) {
   const admission = useApp((s) => s.admission);
   const setAdmission = useApp((s) => s.setAdmission);
   const openReviews = useApp((s) => s.openReviews);
@@ -49,7 +50,7 @@ function Programs({ title, intro, items, admit = false, plain = false, reviews =
                     params={{ page: item.page ?? "admission" }}
                     className="btn slim"
                     onClick={() => {
-                      if (!item.page) setAdmission({ ...admission, house: item.lines[0] ?? item.name });
+                      if (!item.page) setAdmission({ ...admission, house: item.lines[0] ?? item.name, serviceType: service, facilityId: facilityIdFromText(item.lines[0] ?? item.name), status: "idle" });
                     }}
                   >
                     Select
@@ -435,6 +436,7 @@ export function TreatmentScreen() {
     { title: "AA / NA & 12-Step Meetings", detail: "Support groups of people in recovery.", page: "meetings" },
     { title: "Virtual Care", detail: "Online therapy and support.", page: "virtual" },
     { title: "Community-Based Recovery", detail: "Support that meets you in your own community.", page: "community-recovery" },
+    { title: "My Admission Requests", detail: "See the status of admission and referral requests you've sent.", page: "admission-status" },
   ];
   return (
     <Screen nav>
@@ -458,6 +460,7 @@ export function MatScreen() {
   return (
     <Programs
       admit
+      service="outpatient"
       reviews
       title="Outpatient / MAT"
       intro="Medication-Assisted Treatment combines FDA-approved medication with counseling. It is for people who want to keep working or going to school while they manage withdrawal and cravings."
@@ -474,6 +477,7 @@ export function IopScreen() {
   return (
     <Programs
       admit
+      service="iop"
       reviews
       title="Intensive Outpatient Clinics"
       intro="Intensive Outpatient Programs offer several hours of treatment a week. You get more support than a weekly visit, and you do not stay overnight."
@@ -490,6 +494,7 @@ export function CounselingScreen() {
   return (
     <Programs
       admit
+      service="counseling"
       title="Individual & Group Counseling"
       intro="Meet one-to-one with a counselor, or join a small group. You live at home and come in for scheduled sessions."
       items={[
@@ -550,7 +555,7 @@ export function JordanScreen() {
           to="/tools/$page"
           params={{ page: "admission" }}
           className="btn mt-4 w-full rounded-full"
-          onClick={() => setAdmission({ ...admission, house: "Jordan M. Eaglefeather, LMFT" })}
+          onClick={() => setAdmission({ ...admission, house: "Jordan M. Eaglefeather, LMFT", serviceType: "counseling", facilityId: "jordan", status: "idle" })}
         >
           Book a Session with Jordan
         </Link>
@@ -655,7 +660,7 @@ export function RecoveryHousingScreen() {
                   to="/tools/$page"
                   params={{ page: "admission" }}
                   className="btn slim w-full"
-                  onClick={() => setAdmission({ ...admission, house: home.name })}
+                  onClick={() => setAdmission({ ...admission, house: home.name, serviceType: "bhrf", facilityId: facilityIdFromText(home.name), status: "idle" })}
                 >
                   Apply Now
                 </Link>
@@ -666,8 +671,16 @@ export function RecoveryHousingScreen() {
             </article>
           ))}
         </div>
-        <Link to="/tools/$page" params={{ page: "admission" }} className="btn ghost mt-3 w-full">
+        <Link
+          to="/tools/$page"
+          params={{ page: "admission" }}
+          className="btn ghost mt-3 w-full"
+          onClick={() => setAdmission({ ...admission, house: "Help me find a provider", serviceType: "bhrf", facilityId: null, status: "idle" })}
+        >
           Find Housing Near Me
+        </Link>
+        <Link to="/tools/$page" params={{ page: "admission-status" }} className="btn ghost mt-2 w-full">
+          My Admission Requests
         </Link>
         <Link to="/crisis-lines" className="btn mt-2 w-full">Get Help Now</Link>
       </div>
@@ -702,99 +715,116 @@ export function ReviewsScreen() {
   );
 }
 
-const SAMPLE_REASON =
-  "I am a 29-year-old Navajo man recently discharged from a 28-day inpatient treatment program in Phoenix. I am seeking recovery housing to maintain my sobriety and avoid returning to an unstable living situation. I require structured support to manage my recovery from alcohol and methamphetamine use. My primary goals are to secure stable employment in construction, reconnect with my family on the reservation, and begin vocational training. I am motivated, have a sponsor, and I am committed to attending daily AA/NA meetings and group therapy.";
+/** Plain, non-medical sample wording (no diagnoses or health details). */
+const SAMPLE_REQUEST: Record<ServiceType, string> = {
+  bhrf: "I'm looking for a structured residential program near Phoenix with daily group support and help planning my next steps.",
+  residential: "I'm looking for a residential program with 24-hour support near Phoenix, and help planning what comes after.",
+  iop: "I'm looking for an intensive outpatient program I can attend while living at home, ideally with evening groups.",
+  outpatient: "I'm looking for an outpatient clinic close to home with regular appointments and counseling.",
+  counseling: "I'd like to start regular counseling sessions, in person or online, at a time that fits my work schedule.",
+};
 
 export function AdmissionForm() {
   const profile = useApp((s) => s.profile);
   const admission = useApp((s) => s.admission);
   const setAdmission = useApp((s) => s.setAdmission);
   const navigate = useNavigate();
-  const [form, setForm] = useState<Admission>({
-    ...admission,
+  const startService: ServiceType = admission.serviceType ?? "bhrf";
+  const startFacility = admission.facilityId !== undefined ? admission.facilityId : facilityIdFromText(admission.house);
+  const [clientKey] = useState(newClientKey);
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState<string | null>(null);
+  const [draftSaved, setDraftSaved] = useState(false);
+  const [form, setForm] = useState({
     name: profile.fullName,
     dob: profile.dob,
-    insurance: profile.insuranceProvider,
-    ethnicity: "Native American",
-    tribal: profile.tribal,
-    reason: SAMPLE_REASON,
+    serviceType: startService,
+    facilityId: startFacility,
+    preferredStart: admission.preferredStart ?? "As soon as possible",
+    reason: admission.status === "draft" && admission.serviceType ? admission.reason : SAMPLE_REQUEST[startService],
   });
-  const set = (key: keyof Admission, value: string) => setForm((current) => ({ ...current, [key]: value }));
-  function save(status: Admission["status"]) {
-    setAdmission({ ...form, status });
-    if (status === "pending") void navigate({ to: "/tools/$page", params: { page: "admission-review" } });
+  useEffect(() => {
+    startAdmissions();
+  }, []);
+  const options = facilitiesFor(form.serviceType);
+  const chosen = form.facilityId && options.some((f) => f.id === form.facilityId) ? form.facilityId : "";
+  const set = (key: keyof typeof form, value: string | null) => setForm((current) => ({ ...current, [key]: value }));
+
+  function saveDraft() {
+    setAdmission({ ...admission, name: form.name, dob: form.dob, reason: form.reason, serviceType: form.serviceType, facilityId: chosen || null, preferredStart: form.preferredStart, house: facilityName(chosen) ?? "Help me find a provider", status: "draft" });
+    setDraftSaved(true);
   }
+
+  async function submit() {
+    if (busy) return;
+    setBusy(true);
+    setProblem(null);
+    const result = await submitAdmission({ clientKey, serviceType: form.serviceType, facilityId: chosen || null, name: form.name, dob: form.dob, preferredStart: form.preferredStart, reason: form.reason });
+    setBusy(false);
+    if (result.error) return setProblem(result.error);
+    setAdmission({ ...admission, status: "idle" });
+    void navigate({ to: "/tools/$page", params: { page: "admission-status" } });
+  }
+
   return (
     <Screen nav>
       <div className="px-4 pt-6 pb-4">
         <Head title="New Admission Request Form" />
-        <button className="btn mt-3 w-full" type="button" onClick={() => setForm((current) => ({ ...current, name: "", dob: "", insurance: "", tribal: "" }))}>
+        <button className="btn mt-3 w-full" type="button" onClick={() => setForm((current) => ({ ...current, name: "", dob: "" }))}>
           Request for Someone Else
         </button>
-        <p className="mt-2 text-center text-sm text-ink">Selected House: {form.house}</p>
-        <form className="card mt-3 flex flex-col gap-2 p-3 text-sm text-ink" onSubmit={(event) => { event.preventDefault(); save("pending"); }}>
+        <p className="mt-2 text-center text-sm text-ink">Selected Provider: {facilityName(chosen) ?? "Help me find a provider"}</p>
+        <form className="card mt-3 flex flex-col gap-2 p-3 text-sm text-ink" onSubmit={(event) => { event.preventDefault(); void submit(); }}>
+          <p className="rounded-xl bg-line px-3 py-2 text-xs font-semibold">Demo: fictional information only. Do not include diagnoses, medical records, insurance details or other health information.</p>
           <Field label="Full Name" value={form.name} onChange={(value) => set("name", value)} />
           <Field label="Date of Birth" value={form.dob} onChange={(value) => set("dob", value)} />
-          <Field label="Insurance Provider" value={form.insurance} onChange={(value) => set("insurance", value)} />
           <label className="font-bold">
-            Ethnicity
-            <select className="field mt-1 font-normal" value={form.ethnicity} onChange={(event) => set("ethnicity", event.target.value)}>
-              <option>Native American</option>
-              <option>Hispanic or Latino</option>
-              <option>White</option>
-              <option>Black or African American</option>
-              <option>Asian</option>
-              <option>Another identity</option>
+            Service Type
+            <select
+              className="field mt-1 font-normal"
+              value={form.serviceType}
+              onChange={(event) => {
+                const service = event.target.value as ServiceType;
+                setForm((current) => ({
+                  ...current,
+                  serviceType: service,
+                  facilityId: facilitiesFor(service).some((f) => f.id === current.facilityId) ? current.facilityId : null,
+                  reason: current.reason === SAMPLE_REQUEST[current.serviceType] ? SAMPLE_REQUEST[service] : current.reason,
+                }));
+              }}
+            >
+              {SERVICES.map((service) => (
+                <option key={service.id} value={service.id}>{service.label}</option>
+              ))}
             </select>
           </label>
           <label className="font-bold">
-            Tribal Affiliation
-            <input className="field mt-1 font-normal" value={form.tribal} onChange={(event) => set("tribal", event.target.value)} />
+            Provider
+            <select className="field mt-1 font-normal" value={chosen} onChange={(event) => set("facilityId", event.target.value || null)}>
+              <option value="">Help me find a provider (send to all who offer this service)</option>
+              {options.map((facility) => (
+                <option key={facility.id} value={facility.id}>{facility.name}</option>
+              ))}
+            </select>
           </label>
+          <Field label="Preferred Start" value={form.preferredStart} onChange={(value) => set("preferredStart", value)} />
           <label className="font-bold">
-            Reason for Request & Goals
-            <textarea className="field mt-1 min-h-32 font-normal" value={form.reason} onChange={(event) => set("reason", event.target.value)} />
+            What Are You Looking For?
+            <textarea className="field mt-1 min-h-28 font-normal" value={form.reason} maxLength={600} onChange={(event) => set("reason", event.target.value)} />
           </label>
           <div className="grid grid-cols-2 gap-2">
-            <button className="btn ghost slim" type="button" onClick={() => save("draft")}>Save as Draft</button>
-            <button className="btn slim" type="submit">Submit to BHRF</button>
+            <button className="btn ghost slim" type="button" onClick={saveDraft}>Save as Draft</button>
+            <button className="btn slim" type="submit" disabled={busy}>{busy ? "Sending…" : "Submit Request"}</button>
           </div>
-          {form.status === "draft" || admission.status === "draft" ? <p className="text-center font-semibold">Draft saved on this device.</p> : null}
+          {draftSaved ? <p className="text-center font-semibold">Draft saved on this device.</p> : null}
+          {problem ? (
+            <p className="text-center font-semibold text-[#c44747]">
+              {problem}{" "}
+              <Link to="/tools/$page" params={{ page: "admission-status" }} className="underline">My Admission Requests</Link>
+            </p>
+          ) : null}
         </form>
-      </div>
-    </Screen>
-  );
-}
-
-export function AdmissionReview() {
-  const admission = useApp((s) => s.admission);
-  const setAdmission = useApp((s) => s.setAdmission);
-  const note =
-    admission.status === "accepted" ? "Application accepted. The house will contact the member with a move-in time."
-    : admission.status === "denied" ? "Application denied. The member can apply to another house."
-    : admission.status === "more" ? "More information requested. The member will see this on their request."
-    : "";
-  return (
-    <Screen nav>
-      <div className="px-4 pt-6">
-        <Head title="New Admission Request" />
-        <article className="card mt-3 px-3 py-3 text-sm text-ink">
-          <p className="font-bold">Client Information</p>
-          <p>Name: {admission.name}</p>
-          <p>Date of Birth: {admission.dob}</p>
-          <p>Insurance: {admission.insurance}</p>
-          <p>Ethnicity: {admission.ethnicity}</p>
-          <p>Tribal Affiliation: {admission.tribal}</p>
-          <p className="mt-2 font-bold">Reason for Request & Goals</p>
-          <p>{admission.reason}</p>
-          <p className="mt-2 font-semibold">House: {admission.house}</p>
-        </article>
-        <div className="mt-3 grid grid-cols-3 gap-2">
-          <button className="btn ghost slim" type="button" onClick={() => setAdmission({ ...admission, status: "more" })}>Request More Info</button>
-          <button className="btn alert slim" type="button" onClick={() => setAdmission({ ...admission, status: "denied" })}>Deny</button>
-          <button className="btn slim" type="button" onClick={() => setAdmission({ ...admission, status: "accepted" })}>Review Application</button>
-        </div>
-        {note ? <p className="mt-3 text-center text-sm font-semibold text-ink">{note}</p> : null}
+        <Link to="/tools/$page" params={{ page: "admission-status" }} className="btn ghost mt-3 w-full">My Admission Requests</Link>
       </div>
     </Screen>
   );
@@ -909,7 +939,7 @@ const PROVIDER_LINKS = [
   { page: "peer-dash", title: "Peer Support", detail: "Assigned people, messages, and shift status." },
   { page: "transportation", title: "Transportation", detail: "Ride alerts for your drivers." },
   { page: "ride-review", title: "Ride Requests", detail: "Accept or decline a ride request." },
-  { page: "admission-review", title: "Admission Requests", detail: "Review a housing application." },
+  { page: "admission-review", title: "Admission Requests", detail: "Review admission and referral requests routed to you." },
 ];
 
 export function ProviderScreen() {
