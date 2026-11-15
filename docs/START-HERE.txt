@@ -1,4 +1,4 @@
-WARRIOR WITHIN — NAMECHEAP DEMO PACKAGE (release 1.0.1, for help.warriorwith.in)
+WARRIOR WITHIN — NAMECHEAP DEMO PACKAGE (release 1.1.0, for help.warriorwith.in)
 Demonstration only. Fictional data only. Not for real patient information.
 
 This ZIP contains:
@@ -11,17 +11,15 @@ This ZIP contains:
 
 It never contains config.php, the database, or anyone's data. Extracting it cannot overwrite them.
 
-SETUP (full guide: DEPLOY-NAMECHEAP.md)
-  1. File Manager (show hidden files): check what's already in help.warriorwith.in; back up
-     anything you want to keep. .well-known and cgi-bin are left alone.
-  2. cPanel: PHP 8.1+ with pdo_mysql; MySQL Database Wizard - create database + user
-     (ALL PRIVILEGES). Write them down.
-  3. Upload this ZIP to /home/warrkxwp and Extract there.
-  4. warrior-private: copy config.example.php to config.php and fill in the database details
-     and a long setup_code you invent (app_url is already https://help.warriorwith.in).
-  5. Visit https://help.warriorwith.in/api/?r=session - should show "ok":true.
-  6. Visit https://help.warriorwith.in - First-Time Setup - create your administrator account.
+UPDATING AN EXISTING 1.0.1 SITE (full guide: UPGRADE-NAMECHEAP-1.1.0.md)
+  1. Back up first: phpMyAdmin Export of the database, and File Manager Compress of
+     help.warriorwith.in and warrior-private. Download all three.
+  2. Upload this ZIP to /home/warrkxwp and Extract there, overwriting files when asked.
+  3. Visit https://help.warriorwith.in/api/?r=session - should show "ok":true and version 1.1.0.
+     The database upgrade (new admissions and Messages tables) happens automatically on this
+     first visit. It only ADDS tables and columns; nothing existing is changed or deleted.
+  4. Sign in as administrator. In Administrator Tools, give each provider account its
+     facility and admission categories so admission requests reach them.
+  No change to config.php is needed for 1.1.0.
 
-UPDATES
-  Back up first (phpMyAdmin Export + File Manager Compress), then upload the new ZIP to
-  /home/warrkxwp and Extract over the old files. Settings, database and accounts are kept.
+NEW INSTALL (no existing site): see DEPLOY-NAMECHEAP.md.

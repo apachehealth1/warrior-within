@@ -77,11 +77,19 @@ final class Database
         $files = glob($dir . '/*.sql') ?: [];
         sort($files);
         $latest = $files ? basename(end($files)) : '';
-        $marker = Config::privateDir() . '/logs/.schema-version';
-        if ($latest !== '' && is_file($marker) && trim((string) file_get_contents($marker)) === $latest) {
-            return;
-        }
         $pdo = self::pdo();
+        // Ask the database itself (one tiny indexed lookup) whether the newest change is recorded.
+        // Never trust a note on disk: after a database backup is restored, the database is the truth.
+        if ($latest !== '') {
+            try {
+                $row = self::all('SELECT 1 AS ok FROM schema_migrations WHERE version = :v', ['v' => $latest]);
+                if ($row !== []) {
+                    return;
+                }
+            } catch (\PDOException) {
+                // schema_migrations doesn't exist yet (brand-new database): fall through and create it.
+            }
+        }
         $pdo->query("SELECT GET_LOCK('ww_migrate', 30)");
         try {
             $pdo->exec('CREATE TABLE IF NOT EXISTS schema_migrations (version VARCHAR(100) NOT NULL PRIMARY KEY, applied_at DATETIME NOT NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4');
@@ -97,7 +105,6 @@ final class Database
                 }
                 self::run('INSERT INTO schema_migrations (version, applied_at) VALUES (:v, :t)', ['v' => $name, 't' => self::now()]);
             }
-            @file_put_contents($marker, $latest);
         } finally {
             $pdo->query("SELECT RELEASE_LOCK('ww_migrate')");
         }
