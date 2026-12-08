@@ -55,6 +55,8 @@ export type Admission = {
   serviceType?: "bhrf" | "residential" | "iop" | "outpatient" | "counseling";
   facilityId?: string | null;
   preferredStart?: string;
+  /** Pre-written request text offered when the form opens for this provider (e.g. from a sponsored message). */
+  suggested?: { facilityId: string; reason: string };
 };
 export type PeerPost = { id: string; text: string; ago: string };
 export type Reply = { id: string; mine: boolean; text: string };
@@ -142,6 +144,7 @@ type State = {
   setMood: (mood: string) => void;
   sendReply: (threadId: string, text: string) => void;
   markRead: (threadId: string) => void;
+  markUnread: (threadId: string) => void;
   signConsent: (method: "digital" | "verbal", signature?: string) => void;
 };
 
@@ -321,6 +324,12 @@ export const useApp = create<State>()(
           },
         })),
       markRead: (threadId) => set((s) => ({ read: { ...s.read, [threadId]: true } })),
+      markUnread: (threadId) =>
+        set((s) => {
+          const read = { ...s.read };
+          delete read[threadId];
+          return { read };
+        }),
       signConsent: (method, signature = "") =>
         set({
           consent: {

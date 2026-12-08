@@ -1,9 +1,15 @@
 import { useNavigate, useRouterState } from "@tanstack/react-router";
-import { BriefcaseBusiness, Clock, Feather, HandHeart, MapPin, Megaphone, Phone, Wrench } from "lucide-react";
+import { BriefcaseBusiness, Clock, Feather, HandHeart, MailOpen, MapPin, Megaphone, Phone, Wrench } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Back, Screen } from "@/components/shell";
 import { ANNOUNCEMENTS, findAnnouncement, popupKey } from "@/lib/announcements";
 import { useApp } from "@/lib/store";
+
+/**
+ * Ads marked unread during this visit. Their pop-up waits until the app is opened again (or someone
+ * signs in), so "Mark as Unread" sets up the next demo without the pop-up jumping straight back up.
+ */
+const waitForNextVisit = new Set<string>();
 
 /** Screens where a pop-up would get in the way. */
 const NO_POPUP = /^\/(sign-in|register|setup|change-password|messages\/ad-)/;
@@ -29,7 +35,7 @@ export function AnnouncementPopup() {
     return () => clearTimeout(timer);
   }, []);
 
-  const ad = ANNOUNCEMENTS.find((item) => !read[popupKey(item.id)] && !read[item.id]);
+  const ad = ANNOUNCEMENTS.find((item) => !read[popupKey(item.id)] && !read[item.id] && !waitForNextVisit.has(item.id));
   const show = ready && ad && !NO_POPUP.test(path);
   useEffect(() => {
     if (show) viewRef.current?.focus();
@@ -73,7 +79,10 @@ const HIGHLIGHT_ICONS = [Feather, HandHeart, Wrench, BriefcaseBusiness];
 export function AdMessage({ id }: { id: string }) {
   const ad = findAnnouncement(id);
   const markRead = useApp((s) => s.markRead);
-  const [requested, setRequested] = useState(false);
+  const markUnread = useApp((s) => s.markUnread);
+  const admission = useApp((s) => s.admission);
+  const setAdmission = useApp((s) => s.setAdmission);
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (!ad) return;
@@ -129,15 +138,36 @@ export function AdMessage({ id }: { id: string }) {
           </div>
         </div>
 
-        {requested ? (
-          <p className="card mt-4 px-4 py-3 text-center text-sm text-ink" role="status">
-            Demo: your request was simulated. Nothing was sent to {ad.sponsor}.
-          </p>
-        ) : (
-          <button className="btn mt-4 w-full" type="button" onClick={() => setRequested(true)}>
-            {ad.cta}
-          </button>
-        )}
+        <button
+          className="btn mt-4 w-full"
+          type="button"
+          onClick={() => {
+            // Opens the same intake form as the other clinics, with this clinic selected.
+            setAdmission({
+              ...admission,
+              house: ad.sponsor,
+              serviceType: ad.serviceType,
+              facilityId: ad.facilityId,
+              suggested: { facilityId: ad.facilityId, reason: ad.requestText },
+              status: "idle",
+            });
+            void navigate({ to: "/tools/$page", params: { page: "admission" } });
+          }}
+        >
+          {ad.cta}
+        </button>
+        <button
+          className="mx-auto mt-3 flex items-center gap-1.5 text-sm font-semibold text-ink"
+          type="button"
+          onClick={() => {
+            markUnread(ad.id);
+            markUnread(popupKey(ad.id));
+            waitForNextVisit.add(ad.id);
+            void navigate({ to: "/messages" });
+          }}
+        >
+          <MailOpen size={16} className="text-teal" /> Mark as Unread
+        </button>
         <p className="mt-3 text-center text-xs text-muted">
           Sponsored message. Fictional demonstration advertiser, address and 555 phone number.
         </p>

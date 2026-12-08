@@ -33,6 +33,8 @@ final class Facilities
         'sarah-nez' => ['Sarah Nez, LCSW', ['counseling']],
         'michael-begay' => ['Michael Begay, LPC', ['counseling']],
         'elena-rivera' => ['Elena Rivera, LCSW', ['counseling']],
+        // Sponsored advertiser (frontend lib/announcements.ts)
+        'high-spirits' => ['High Spirits Clinic', ['outpatient', 'counseling']],
     ];
 
     public static function exists(string $id): bool

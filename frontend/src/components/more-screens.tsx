@@ -741,7 +741,12 @@ export function AdmissionForm() {
     serviceType: startService,
     facilityId: startFacility,
     preferredStart: admission.preferredStart ?? "As soon as possible",
-    reason: admission.status === "draft" && admission.serviceType ? admission.reason : SAMPLE_REQUEST[startService],
+    reason:
+      admission.status === "draft" && admission.serviceType
+        ? admission.reason
+        : admission.suggested && admission.suggested.facilityId === startFacility
+          ? admission.suggested.reason
+          : SAMPLE_REQUEST[startService],
   });
   useEffect(() => {
     startAdmissions();

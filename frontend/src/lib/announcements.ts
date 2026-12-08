@@ -20,6 +20,11 @@ export type Announcement = {
   phone: string;
   hours: string;
   cta: string;
+  /** The advertiser as a provider in the admissions system (services/admissions/facilities.ts). */
+  facilityId: string;
+  serviceType: "bhrf" | "residential" | "iop" | "outpatient" | "counseling";
+  /** Pre-written text for the intake form; the member can change it. */
+  requestText: string;
 };
 
 export const ANNOUNCEMENTS: Announcement[] = [
@@ -54,6 +59,10 @@ export const ANNOUNCEMENTS: Announcement[] = [
     phone: "(480) 555-0177",
     hours: "Mon–Sat, 8:00 AM–6:00 PM",
     cta: "Request More Information",
+    facilityId: "high-spirits",
+    serviceType: "outpatient",
+    requestText:
+      "I saw your message in Warrior Within and would like more information about High Spirits Clinic, especially traditional healing, equine-assisted therapy, and workforce skills training with job placement help.",
   },
 ];
 

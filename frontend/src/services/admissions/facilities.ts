@@ -27,6 +27,8 @@ export const FACILITIES: { id: string; name: string; categories: ServiceType[] }
   { id: "sarah-nez", name: "Sarah Nez, LCSW", categories: ["counseling"] },
   { id: "michael-begay", name: "Michael Begay, LPC", categories: ["counseling"] },
   { id: "elena-rivera", name: "Elena Rivera, LCSW", categories: ["counseling"] },
+  // Sponsored advertiser (lib/announcements.ts)
+  { id: "high-spirits", name: "High Spirits Clinic", categories: ["outpatient", "counseling"] },
 ];
 
 export function serviceLabel(id: string) {
