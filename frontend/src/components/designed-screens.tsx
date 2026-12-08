@@ -675,14 +675,14 @@ export function ActivitiesScreen() {
   // A third value is the slug of that activity's detail page (lib/sober-activities.ts).
   const items: [string, string, string?][] = [
     ["Morning Hike or Walk in Nature", "Free", "morning-hike"],
-    ["12-Step or Recovery Meetings", "Free"],
-    ["Sober Game Night or Board Games", "Low-Cost"],
-    ["Volunteer Work or Community Service", "Free"],
-    ["Gym / Exercise Classes", "Low-Cost"],
-    ["Creative Arts (Painting, Music)", "Low-Cost"],
-    ["Creative Arts (Painting, Music, Writing)", "Low-Cost"],
-    ["Sober Coffee Meetups or Support Groups", "Free"],
-    ["Outdoor Sports (Basketball, Pickleball, etc.)", "Low-Cost"],
+    ["12-Step or Recovery Meetings", "Free", "recovery-meetings"],
+    ["Sober Game Night or Board Games", "Low-Cost", "game-night"],
+    ["Volunteer Work or Community Service", "Free", "volunteer"],
+    ["Gym / Exercise Classes", "Low-Cost", "gym"],
+    ["Creative Arts (Painting, Music)", "Low-Cost", "creative-arts"],
+    ["Creative Arts (Painting, Music, Writing)", "Low-Cost", "creative-writing"],
+    ["Sober Coffee Meetups or Support Groups", "Free", "sober-coffee"],
+    ["Outdoor Sports (Basketball, Pickleball, etc.)", "Low-Cost", "outdoor-sports"],
   ];
   return (
     <Screen>

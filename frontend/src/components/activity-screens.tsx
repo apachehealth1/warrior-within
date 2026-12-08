@@ -1,7 +1,19 @@
-import { CalendarDays, Clock, Footprints, MapPin, Star, StarHalf } from "lucide-react";
+import { CalendarDays, Clock, Coffee, Dice5, Dumbbell, Footprints, HeartHandshake, MapPin, Palette, PenLine, Star, StarHalf, Trophy, Users, type LucideIcon } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { Screen } from "@/components/shell";
-import { findActivityPage, type ActivityListing } from "@/lib/sober-activities";
+import { findActivityPage, type ActivityListing, type ActivityPage } from "@/lib/sober-activities";
+
+const DETAIL_ICONS: Record<ActivityPage["detailIcon"], LucideIcon> = {
+  footprints: Footprints,
+  users: Users,
+  dice: Dice5,
+  heart: HeartHandshake,
+  dumbbell: Dumbbell,
+  palette: Palette,
+  pen: PenLine,
+  coffee: Coffee,
+  trophy: Trophy,
+};
 
 /** 3 to 5 stars in half steps, in the app's teal; screen readers hear "4.5 out of 5 stars". */
 export function StarRating({ value }: { value: number }) {
@@ -22,7 +34,7 @@ export function StarRating({ value }: { value: number }) {
   );
 }
 
-function ListingCard({ item }: { item: ActivityListing }) {
+function ListingCard({ item, icon: DetailIcon }: { item: ActivityListing; icon: LucideIcon }) {
   return (
     <article className="card mt-3 px-4 py-3 text-sm text-ink" data-listing>
       <div className="flex items-start justify-between gap-2">
@@ -43,8 +55,8 @@ function ListingCard({ item }: { item: ActivityListing }) {
         <span>{item.meet}</span>
       </p>
       <p className="mt-1 flex items-center gap-1.5">
-        <Footprints size={15} className="shrink-0 text-teal" />
-        <span>{item.distance} · {item.level} · <span className="font-semibold text-teal">{item.cost}</span></span>
+        <DetailIcon size={15} className="shrink-0 text-teal" />
+        <span>{item.detail} · <span className="font-semibold text-teal">{item.cost}</span></span>
       </p>
       <p className="mt-2 text-muted">{item.about}</p>
     </article>
@@ -71,7 +83,7 @@ export function ActivityDetailScreen({ slug }: { slug: string }) {
         <p className="mt-2 flex items-center justify-center gap-1 text-center text-xs text-muted">
           <Clock size={13} /> Demo listings: fictional names, places, times and ratings.
         </p>
-        {page.listings.map((item) => <ListingCard key={item.name} item={item} />)}
+        {page.listings.map((item) => <ListingCard key={item.name} item={item} icon={DETAIL_ICONS[page.detailIcon]} />)}
       </div>
     </Screen>
   );
