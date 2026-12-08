@@ -9,6 +9,7 @@
  *   matching how the app has always behaved.
  */
 import { create } from "zustand";
+import { waitForNextVisit } from "@/lib/announcements";
 import { apiGet, apiPost, onApiError, setCsrfToken } from "@/services/api/client";
 import { appConfig } from "@/services/config";
 import { switchDeviceSlot } from "@/services/device-data";
@@ -126,6 +127,8 @@ export async function completeSetup(input: { setupCode: string; email: string; d
 
 export async function signOut() {
   await apiPost<{ csrfToken: string }>("auth/logout");
+  // The next sign-in is a new visit: ads marked unread for a demo pop up again.
+  waitForNextVisit.clear();
   await setUser(null);
 }
 

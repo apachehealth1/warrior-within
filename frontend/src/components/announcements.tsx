@@ -2,14 +2,8 @@ import { useNavigate, useRouterState } from "@tanstack/react-router";
 import { BriefcaseBusiness, Clock, Feather, HandHeart, MailOpen, MapPin, Megaphone, Phone, Wrench } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Back, Screen } from "@/components/shell";
-import { ANNOUNCEMENTS, findAnnouncement, popupKey } from "@/lib/announcements";
+import { ANNOUNCEMENTS, findAnnouncement, popupKey, waitForNextVisit } from "@/lib/announcements";
 import { useApp } from "@/lib/store";
-
-/**
- * Ads marked unread during this visit. Their pop-up waits until the app is opened again (or someone
- * signs in), so "Mark as Unread" sets up the next demo without the pop-up jumping straight back up.
- */
-const waitForNextVisit = new Set<string>();
 
 /** Screens where a pop-up would get in the way. */
 const NO_POPUP = /^\/(sign-in|register|setup|change-password|messages\/ad-)/;

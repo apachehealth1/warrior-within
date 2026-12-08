@@ -70,5 +70,11 @@ export function findAnnouncement(id: string): Announcement | undefined {
   return ANNOUNCEMENTS.find((ad) => ad.id === id);
 }
 
+/**
+ * Ads marked unread during this visit. Their pop-up waits until the next visit: the app being opened
+ * again, or the next sign-in (signing out clears this list).
+ */
+export const waitForNextVisit = new Set<string>();
+
 /** Key in the device's read list that records "this pop-up was shown and closed". */
 export const popupKey = (id: string) => `popup:${id}`;
