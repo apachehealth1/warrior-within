@@ -1,5 +1,13 @@
 # Changelog
 
+## December 8, 2026: Release 1.2.0 (update for the 1.1.0 site at help.warriorwith.in)
+- **Sober Activities:** each of the nine activity cards opens its own page (`#/activities/<name>`) with five fictional listings across Phoenix, Tempe, Scottsdale, Mesa and Prescott: day, start time, meeting spot, detail line, cost, 3–5 star rating. Listings in `frontend/src/lib/sober-activities.ts`.
+- **Free Legal Assistance:** each of the six options opens its own page (`#/legal/<name>`) with five fictional legal resources: services, case-type tags, hours, office, how to start, 555 phone, cost, 3–5 star rating, "not legal advice" note. Listings in `frontend/src/lib/legal-resources.ts`.
+- **Sponsored messages:** High Spirits Clinic (Tempe; traditional healing, equine-assisted therapy, workforce training, job placement). One-time pop-up (never on sign-in screens), "Sponsored" message pinned at the top of Messages, counts toward the unread number. **Request More Information** opens the admission intake form with the clinic selected and profile details filled in; requests go to the provider routed to High Spirits Clinic. **Mark as Unread** resets it for the next demo (pop-up returns on the next visit or sign-in). Ads in `frontend/src/lib/announcements.ts`.
+- High Spirits Clinic added to the facility list (app and server; outpatient + counseling).
+- No database change; no `config.php` change. New guide: UPGRADE-NAMECHEAP-1.2.0.md.
+- Code also saved to the private GitHub repository `apachehealth1/warrior-within` (the original `warrior-app-testing26` untouched).
+
 ## November 15, 2026: Release 1.1.0 (update for the 1.0.1 site at help.warriorwith.in)
 - **Admission requests:** one admission/referral form for BHRF, residential, IOP, outpatient/MAT and counseling, reached from Treatment Options, Recovery Housing, IOP and counseling screens. Requests go to one chosen facility or to every provider handling that category; scope enforced by the server; first acceptance wins; Mark Under Review, Request More Info (member replies), Accept Referral, Decline/Pass; full history; My Admission Requests for members; Admission Requests in the provider console; Administrator Tools: provider admission routing and an all-requests overview. Form no longer asks for insurance, ethnicity or tribal affiliation.
 - **Messages notifications:** when a provider responds to an admission or ride request, the member gets a permanent message in Messages (who responded, the status, next steps), plus an unread count on the Messages tab. Written in the same database step as the response, never duplicated, private to each member. The six sample conversations are unchanged.

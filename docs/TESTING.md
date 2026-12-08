@@ -1,5 +1,23 @@
 # Testing record
 
+## Release 1.2.0: December 8, 2026 (update for the 1.1.0 site)
+Tested **locally** on the Namecheap-like copy, installing by extracting the actual release ZIP. Each test separately, with a time limit.
+
+| Check | Result |
+|---|---|
+| Package contents | Website + private folder + START-HERE only; no `config.php`, data, sessions, logs, tests or source maps; `help.warriorwith.in` only; VERSION 1.2.0 |
+| **Upgrade from a 1.1.0 site with data** (1.0.1 data → the 1.1.0 ZIP → used: routing set, admission request, Under Review, automatic message; then 1.2.0 ZIP extracted over it) | Whole database identical (every table's data and structure; activity log entries unchanged); `config.php` byte-for-byte unchanged; original passwords sign in; admin can route a provider to High Spirits Clinic and requests reach only that provider |
+| Same ZIP extracted twice; rollback to 1.1.0; re-upgrade | All worked. On 1.1.0 a High Spirits request still works, shown without the clinic name |
+| Server tests (`api_test`, `admissions_test`, `messages_test`) | **79/79, 58/58, 26/26** |
+| Browser: original features / admissions / Messages / Share My Info | **41/41, 41/41, 25/25, 22/22**; no medical details on the server |
+| Browser: new 1.2.0 features with accounts (`e2e-release-120`) | **17/17**: no pop-up on Sign In; pop-up after sign-in; ad → intake form → submit; routed provider receives it, another provider doesn't; Mark as Unread; pop-up returns after sign-out/sign-in in the same tab; activity and legal pages |
+| Claude preview tests | Activities 111/111, legal 86/86, ad 19/19 + 14/14, Messages 12/12, rides 22/22, admissions 8/8, share 5/5 |
+
+Test updates (not app bugs): older browser tests now close the one-time ad pop-up like a person would; the Messages test now expects the unread count to include the sponsored message (+1), and accepts any month in message dates (it had "Nov" hard-coded).
+
+### Fixed during release testing
+1. After **Mark as Unread**, signing out and in again in the same browser tab didn't bring the pop-up back until a page reload. Signing out now resets it.
+
 ## Release 1.1.0: November 15, 2026 (update for help.warriorwith.in)
 Tested **locally** on a copy of the Namecheap layout (Apache + `.htaccess`, PHP 8.3, MariaDB, HTTPS,
 `help.warriorwith.in` beside `warrior-private`), installing by extracting the actual release ZIP. Not

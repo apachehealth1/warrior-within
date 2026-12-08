@@ -1,6 +1,6 @@
 # Data: what is stored where
 
-_Last updated: November 15, 2026 (release 1.1.0)._
+_Last updated: December 8, 2026 (release 1.2.0)._
 
 **Everything in Warrior Within is fictional demonstration data.** Sign-up requires agreeing to use
 fictional information only; every signed-in screen shows a "Demo · fictional data" label; the account screens and
@@ -18,6 +18,7 @@ new device starts from the account's fictional persona.
 | Daily Journal, Mood Check, Mood Trends | Journal entries, mood check-ins |
 | Recovery Goals, Reminders, Sober Activities, Coping Tools | Goals, reminders, favorites, custom activities |
 | Informed Consent | Consent method and signature |
+| Sponsored messages (1.2.0) | Whether the pop-up was shown and whether the ad was read (Mark as Unread clears these). Requests from the ad go through admission requests, below |
 | Messages | Read markers and replies for the six built-in sample conversations (provider-response messages are on the server, below) |
 | Provider Account / Practice, Peer posts | Device only for now |
 
