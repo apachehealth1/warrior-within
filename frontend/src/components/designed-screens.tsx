@@ -672,8 +672,9 @@ export function ActivitiesScreen() {
   const [mine, setMine] = useState(false);
   const [name, setName] = useState("");
   const [near, setNear] = useState(false);
-  const items = [
-    ["Morning Hike or Walk in Nature", "Free"],
+  // A third value is the slug of that activity's detail page (lib/sober-activities.ts).
+  const items: [string, string, string?][] = [
+    ["Morning Hike or Walk in Nature", "Free", "morning-hike"],
     ["12-Step or Recovery Meetings", "Free"],
     ["Sober Game Night or Board Games", "Low-Cost"],
     ["Volunteer Work or Community Service", "Free"],
@@ -689,13 +690,24 @@ export function ActivitiesScreen() {
         <h1 className="text-center font-display text-4xl leading-tight text-ink">Sober Activities</h1>
         <p className="mt-2 text-center text-sm text-ink">Healthy, fun, and free (or low-cost) ways to stay busy, connect with others, and enjoy life sober.</p>
         <div className="mt-4 grid grid-cols-3 gap-2">
-          {items.map(([title, cost]) => (
-            <article key={title} className="card px-2 py-2 text-center text-xs text-ink">
-              <Leaf className="mx-auto text-teal" size={16} />
-              <p className="mt-1 font-bold leading-tight">{title}</p>
-              <p className="text-teal">{cost}</p>
-            </article>
-          ))}
+          {items.map(([title, cost, page]) => {
+            const inner = (
+              <>
+                <Leaf className="mx-auto text-teal" size={16} />
+                <p className="mt-1 font-bold leading-tight">{title}</p>
+                <p className="text-teal">{cost}</p>
+              </>
+            );
+            return page ? (
+              <Link key={title} to="/activities/$slug" params={{ slug: page }} className="card block px-2 py-2 text-center text-xs text-ink" aria-label={`${title}, ${cost}. See listings`}>
+                {inner}
+              </Link>
+            ) : (
+              <article key={title} className="card px-2 py-2 text-center text-xs text-ink">
+                {inner}
+              </article>
+            );
+          })}
         </div>
         <button className="btn mt-4 w-full" type="button" onClick={() => setNear(true)}>Find Activities Near Me →</button>
         {near ? <p className="mt-2 text-center text-sm text-ink">Red Road Warriors home group, a sober coffee meetup, and a park walk are the closest starting points in this demo.</p> : null}
