@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Phoenix } from "@/components/brand";
+import { SponsoredTag } from "@/components/announcements";
 import { Screen } from "@/components/shell";
+import { ANNOUNCEMENTS } from "@/lib/announcements";
 import { THREADS } from "@/lib/content";
 import { useApp } from "@/lib/store";
 import { useEffect } from "react";
@@ -22,6 +24,26 @@ function Messages() {
         </div>
         <h1 className="mt-2 text-center font-display text-4xl font-semibold text-ink">Messages</h1>
         <ul className="mt-4 flex flex-col gap-3">
+          {ANNOUNCEMENTS.map((ad) => (
+            <li key={ad.id}>
+              <Link
+                to="/messages/$id"
+                params={{ id: ad.id }}
+                className="card flex items-start gap-3 px-4 py-3 text-ink no-underline"
+                data-ad={ad.id}
+              >
+                <span className="min-w-0 flex-1">
+                  <span className="flex flex-wrap items-center gap-2 font-bold">
+                    {ad.sponsor}
+                    <SponsoredTag />
+                    {!read[ad.id] ? <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-teal" /> : null}
+                  </span>
+                  <span className="mt-0.5 block text-sm text-muted">{ad.headline}</span>
+                </span>
+                <span className="flex items-center gap-1 text-xs whitespace-nowrap text-muted">{ad.time}</span>
+              </Link>
+            </li>
+          ))}
           {updates.map((message) => (
             <li key={String(message.id)}>
               <Link

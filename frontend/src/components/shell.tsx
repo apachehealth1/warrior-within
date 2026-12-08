@@ -3,19 +3,25 @@ import { ChevronLeft, Home, MessageCircle, Star, User, Users } from "lucide-reac
 import { useEffect, type ReactNode } from "react";
 import { RideBanner } from "@/components/ride-screens";
 import { AdmissionBanner } from "@/components/admission-screens";
+import { AnnouncementPopup } from "@/components/announcements";
+import { ANNOUNCEMENTS } from "@/lib/announcements";
 import { accountsEnabled, hasRole, useAuth } from "@/services/auth";
 import { THREADS } from "@/lib/content";
 import { useApp } from "@/lib/store";
 import { startMessages, useMessages } from "@/services/messages";
 
-/** Unread messages: automatic updates plus unread sample conversations (same as the inbox dots). */
+/** Unread messages: automatic updates, unread sponsored messages and unread sample conversations (same as the inbox dots). */
 function useUnreadCount() {
   const updates = useMessages((s) => s.items);
   const read = useApp((s) => s.read);
   useEffect(() => {
     startMessages();
   }, []);
-  return updates.filter((m) => !m.read).length + THREADS.filter((t) => t.unread && !read[t.id]).length;
+  return (
+    updates.filter((m) => !m.read).length +
+    ANNOUNCEMENTS.filter((ad) => !read[ad.id]).length +
+    THREADS.filter((t) => t.unread && !read[t.id]).length
+  );
 }
 
 const TABS = [
@@ -34,6 +40,7 @@ export function Screen({ children, nav = true }: { children: ReactNode; nav?: bo
         <AdmissionBanner />
         <div className={nav ? "scroll with-nav" : "scroll"}>{children}</div>
         {nav ? <BottomNav /> : null}
+        <AnnouncementPopup />
       </div>
     </div>
   );

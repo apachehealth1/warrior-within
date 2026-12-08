@@ -1,5 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { AdMessage } from "@/components/announcements";
 import { Back, Screen } from "@/components/shell";
 import { THREADS } from "@/lib/content";
 import { useApp } from "@/lib/store";
@@ -13,6 +14,7 @@ const NO_REPLIES: never[] = [];
 
 function Thread() {
   const { id } = Route.useParams();
+  if (id.startsWith("ad-")) return <AdMessage id={id} />;
   return id.startsWith("ww-") ? <UpdateMessage id={id.slice(3)} /> : <Conversation id={id} />;
 }
 
