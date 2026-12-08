@@ -28,6 +28,7 @@ import { Route as SnapRouteImport } from './routes/snap'
 import { Route as TrendsRouteImport } from './routes/trends'
 import { Route as ValleyMetroRouteImport } from './routes/valley-metro'
 import { Route as ActivitiesSlugRouteImport } from './routes/activities.$slug'
+import { Route as LegalSlugRouteImport } from './routes/legal.$slug'
 import { Route as MessagesIdRouteImport } from './routes/messages_.$id'
 import { Route as ProfileEditRouteImport } from './routes/profile.edit'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
@@ -128,6 +129,11 @@ const ActivitiesSlugRoute = ActivitiesSlugRouteImport.update({
   path: '/activities/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LegalSlugRoute = LegalSlugRouteImport.update({
+  id: '/legal/$slug',
+  path: '/legal/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MessagesIdRoute = MessagesIdRouteImport.update({
   id: '/messages_/$id',
   path: '/messages/$id',
@@ -169,6 +175,7 @@ export interface FileRoutesByFullPath {
   '/trends': typeof TrendsRoute
   '/valley-metro': typeof ValleyMetroRoute
   '/activities/$slug': typeof ActivitiesSlugRoute
+  '/legal/$slug': typeof LegalSlugRoute
   '/messages/$id': typeof MessagesIdRoute
   '/profile/edit': typeof ProfileEditRoute
   '/services/$slug': typeof ServicesSlugRoute
@@ -194,6 +201,7 @@ export interface FileRoutesByTo {
   '/trends': typeof TrendsRoute
   '/valley-metro': typeof ValleyMetroRoute
   '/activities/$slug': typeof ActivitiesSlugRoute
+  '/legal/$slug': typeof LegalSlugRoute
   '/messages/$id': typeof MessagesIdRoute
   '/profile/edit': typeof ProfileEditRoute
   '/services/$slug': typeof ServicesSlugRoute
@@ -220,6 +228,7 @@ export interface FileRoutesById {
   '/trends': typeof TrendsRoute
   '/valley-metro': typeof ValleyMetroRoute
   '/activities/$slug': typeof ActivitiesSlugRoute
+  '/legal/$slug': typeof LegalSlugRoute
   '/messages_/$id': typeof MessagesIdRoute
   '/profile/edit': typeof ProfileEditRoute
   '/services/$slug': typeof ServicesSlugRoute
@@ -247,6 +256,7 @@ export interface FileRouteTypes {
     | '/trends'
     | '/valley-metro'
     | '/activities/$slug'
+    | '/legal/$slug'
     | '/messages/$id'
     | '/profile/edit'
     | '/services/$slug'
@@ -272,6 +282,7 @@ export interface FileRouteTypes {
     | '/trends'
     | '/valley-metro'
     | '/activities/$slug'
+    | '/legal/$slug'
     | '/messages/$id'
     | '/profile/edit'
     | '/services/$slug'
@@ -297,6 +308,7 @@ export interface FileRouteTypes {
     | '/trends'
     | '/valley-metro'
     | '/activities/$slug'
+    | '/legal/$slug'
     | '/messages_/$id'
     | '/profile/edit'
     | '/services/$slug'
@@ -323,6 +335,7 @@ export interface RootRouteChildren {
   TrendsRoute: typeof TrendsRoute
   ValleyMetroRoute: typeof ValleyMetroRoute
   ActivitiesSlugRoute: typeof ActivitiesSlugRoute
+  LegalSlugRoute: typeof LegalSlugRoute
   MessagesIdRoute: typeof MessagesIdRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
   ToolsPageRoute: typeof ToolsPageRoute
@@ -463,6 +476,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ActivitiesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/legal/$slug': {
+      id: '/legal/$slug'
+      path: '/legal/$slug'
+      fullPath: '/legal/$slug'
+      preLoaderRoute: typeof LegalSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/messages_/$id': {
       id: '/messages_/$id'
       path: '/messages/$id'
@@ -525,6 +545,7 @@ const rootRouteChildren: RootRouteChildren = {
   TrendsRoute: TrendsRoute,
   ValleyMetroRoute: ValleyMetroRoute,
   ActivitiesSlugRoute: ActivitiesSlugRoute,
+  LegalSlugRoute: LegalSlugRoute,
   MessagesIdRoute: MessagesIdRoute,
   ServicesSlugRoute: ServicesSlugRoute,
   ToolsPageRoute: ToolsPageRoute,

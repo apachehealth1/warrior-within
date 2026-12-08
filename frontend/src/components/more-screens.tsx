@@ -902,15 +902,15 @@ function Stars({ value, onChange }: { value: number; onChange: (value: number) =
 }
 
 export function LegalScreen() {
+  // The third value is that option's page in lib/legal-resources.ts.
   const items = [
-    ["Free Legal Consultations", "A short meeting to understand your case before you make a decision."],
-    ["Low-Income Legal Aid", "Help that does not require you to pay a private attorney."],
-    ["Court Advocacy Support", "Someone who can stand with you and explain the next court date."],
-    ["Record Expungement Help", "Ask whether an old record can be set aside."],
-    ["Civil Legal Services", "Housing, benefits, and other non-criminal problems."],
-    ["Know Your Rights Resources", "What you can ask for, and what you do not have to agree to."],
+    ["Free Legal Consultations", "A short meeting to understand your case before you make a decision.", "consultations"],
+    ["Low-Income Legal Aid", "Help that does not require you to pay a private attorney.", "legal-aid"],
+    ["Court Advocacy Support", "Someone who can stand with you and explain the next court date.", "court-advocacy"],
+    ["Record Expungement Help", "Ask whether an old record can be set aside.", "expungement"],
+    ["Civil Legal Services", "Housing, benefits, and other non-criminal problems.", "civil"],
+    ["Know Your Rights Resources", "What you can ask for, and what you do not have to agree to.", "know-your-rights"],
   ];
-  const [open, setOpen] = useState("");
   return (
     <Screen nav>
       <div className="px-4 pt-6">
@@ -919,11 +919,10 @@ export function LegalScreen() {
           The Public Defender’s Office is often overwhelmed with cases and may push people to plead guilty to save time. But YOU are worth fighting for. YOUR freedom is important. Do not accept bad deals. Be sure to consult a free legal advisor.
         </p>
         <div className="mt-4 grid grid-cols-2 gap-2">
-          {items.map(([title, body]) => (
-            <button key={title} className="card px-2 py-3 text-left text-sm font-semibold text-ink" type="button" onClick={() => setOpen(title)}>
+          {items.map(([title, body, page]) => (
+            <Link key={title} to="/legal/$slug" params={{ slug: page }} className="card block px-2 py-3 text-left text-sm font-semibold text-ink" aria-label={`${title}. ${body}`}>
               {title}
-              {open === title ? <span className="mt-1 block text-xs font-normal">{body}</span> : null}
-            </button>
+            </Link>
           ))}
         </div>
       </div>
